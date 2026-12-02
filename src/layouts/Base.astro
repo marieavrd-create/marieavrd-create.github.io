@@ -55,6 +55,10 @@ const nav = [
     <meta name="description" content={description} />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     {!indexer && <meta name="robots" content="noindex" />}
+    {/* Refus de l'entraînement des IA sur les textes et les visuels (respecté par une partie des robots) */}
+    <meta name="robots" content="noai, noimageai" />
+    <meta name="author" content="Marie-Ange Viard" />
+    <meta name="copyright" content="© Marie-Ange Viard. Tous droits réservés." />
     <link rel="canonical" href={url} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content={type} />
