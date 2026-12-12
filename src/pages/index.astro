@@ -28,8 +28,30 @@ const presents = filtres.filter((f) => projets.some((p) => p.filtres.includes(f.
           <button type="button" class="pastille" data-filtre={f.id} aria-pressed="false">{f.label}</button>
         ))}
       </div>
-      <span class="compte" aria-live="polite"><span data-compte>{projets.length}</span> projets</span>
+      <div class="barre-droite">
+        <div class="vues" role="group" aria-label="Affichage des projets">
+          <button type="button" data-vue="grille" aria-pressed="true">Grille</button>
+          <button type="button" data-vue="index" aria-pressed="false">Index</button>
+        </div>
+        <span class="compte" aria-live="polite"><span data-compte>{projets.length}</span> projets</span>
+      </div>
     </div>
+
+    <!-- Index numéroté (idée reprise de yahyavision.com) : une ligne par projet, aperçu au survol -->
+    <ol class="index-projets" hidden>
+      {projets.map((p, i) => (
+        <li class="ligne-index" data-filtres={p.filtres.join(' ')} style={`--c: ${p.couleur}`}>
+          <a href={`/projets/${p.slug}`} data-apercu={p.visuels[0].src}>
+            <span class="ix-num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="ix-titre"><span class="point" />{p.titre}</span>
+            <span class="ix-cat it">{p.categorie}</span>
+            <span class="ix-livrable">{p.livrable ?? p.livrables}</span>
+            <span class="ix-fleche" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <img class="apercu" alt="" aria-hidden="true" />
 
     <ul class="grille-projets">
       {projets.map((p, i) => (
@@ -80,7 +102,7 @@ const presents = filtres.filter((f) => projets.some((p) => p.filtres.includes(f.
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(28px, 4vw, 56px) var(--gouttiere);
   }
-  .carte[hidden] { display: none; }
+  .carte[hidden], .grille-projets[hidden], .index-projets[hidden] { display: none; }
   .carte a { display: block; text-decoration: none; }
   .carte-img { border-radius: var(--rayon); overflow: hidden; background: var(--fond-2); }
   .carte-legende { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 12px; }
@@ -88,6 +110,46 @@ const presents = filtres.filter((f) => projets.some((p) => p.filtres.includes(f.
   .carte-titre .point { transform: translateY(-1px); }
   .carte-cat { font-size: 0.875rem; color: var(--gris); text-align: right; }
   .carte-livrable { margin: 4px 0 0 18px; font-size: 0.8125rem; line-height: 1.45; color: var(--gris); }
+
+  .barre-droite { display: flex; align-items: center; gap: 16px; }
+  .vues { display: inline-flex; border: 1px solid var(--filet); border-radius: 999px; padding: 2px; }
+  .vues button {
+    font: inherit; font-size: 0.75rem; min-height: 28px; padding: 0 12px; border: 0; border-radius: 999px;
+    background: none; color: var(--gris); cursor: pointer; transition: background 0.2s, color 0.2s;
+  }
+  .vues button[aria-pressed='true'] { background: var(--encre); color: var(--fond); }
+
+  .index-projets { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--encre); }
+  .ligne-index[hidden] { display: none; }
+  .ligne-index a {
+    display: grid; grid-template-columns: 3rem minmax(0, 1.3fr) minmax(0, 0.9fr) minmax(0, 1.4fr) 1.5rem;
+    gap: 16px; align-items: baseline; padding: clamp(16px, 1.8vw, 22px) 0;
+    border-bottom: 1px solid var(--filet); text-decoration: none;
+    transition: padding 0.5s cubic-bezier(0.19, 1, 0.22, 1), color 0.3s;
+  }
+  .ix-num { font-size: 0.75rem; color: var(--gris); font-variant-numeric: tabular-nums; }
+  .ix-titre { display: inline-flex; align-items: center; gap: 10px; font-size: clamp(1.25rem, 2.2vw, 2rem); font-weight: 300; letter-spacing: -0.02em; line-height: 1.1; }
+  .ix-cat { font-size: 0.9375rem; color: var(--gris); }
+  .ix-livrable { font-size: 0.8125rem; line-height: 1.45; color: var(--gris); }
+  .ix-fleche { font-size: 1rem; color: var(--gris); transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1); }
+  @media (hover: hover) {
+    .index-projets:hover .ligne-index a { color: var(--gris); }
+    .index-projets .ligne-index a:hover { color: var(--encre); padding-left: 10px; }
+    .ligne-index a:hover .ix-fleche { transform: translateX(4px); color: var(--encre); }
+  }
+  .apercu {
+    position: fixed; left: 0; top: 0; z-index: 5; width: clamp(220px, 22vw, 340px); aspect-ratio: 16 / 10; object-fit: cover;
+    border-radius: var(--rayon); pointer-events: none; opacity: 0; background: var(--fond-2);
+    transition: opacity 0.35s ease;
+  }
+  .apercu.visible { opacity: 1; }
+
+  @media (max-width: 760px) {
+    .ligne-index a { grid-template-columns: 2.25rem minmax(0, 1fr) 1.25rem; row-gap: 4px; }
+    .ix-cat, .ix-livrable { grid-column: 2; }
+    .ix-fleche { grid-column: 3; grid-row: 1; }
+    .barre-droite { justify-content: space-between; }
+  }
 
   @media (max-width: 760px) {
     .ouverture-bas { flex-direction: column; align-items: flex-start; }
@@ -106,7 +168,7 @@ const presents = filtres.filter((f) => projets.some((p) => p.filtres.includes(f.
 
 <script>
   const boutons = document.querySelectorAll<HTMLButtonElement>('[data-filtre]');
-  const cartes = document.querySelectorAll<HTMLElement>('.carte');
+  const cartes = document.querySelectorAll<HTMLElement>('.carte, .ligne-index');
   const compte = document.querySelector('[data-compte]');
   boutons.forEach((b) =>
     b.addEventListener('click', () => {
@@ -118,7 +180,40 @@ const presents = filtres.filter((f) => projets.some((p) => p.filtres.includes(f.
         c.hidden = !ok;
         if (ok) n++;
       });
-      if (compte) compte.textContent = String(n);
+      if (compte) compte.textContent = String(n / 2);
     }),
   );
+
+  // Grille ou index
+  const grille = document.querySelector<HTMLElement>('.grille-projets')!;
+  const index = document.querySelector<HTMLElement>('.index-projets')!;
+  document.querySelectorAll<HTMLButtonElement>('[data-vue]').forEach((b, _, tous) =>
+    b.addEventListener('click', () => {
+      tous.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const enIndex = b.dataset.vue === 'index';
+      grille.hidden = enIndex;
+      index.hidden = !enIndex;
+    }),
+  );
+
+  // Aperçu du projet qui suit la souris sur l'index (ordinateur seulement, pas en « réduire les animations »)
+  const apercu = document.querySelector<HTMLImageElement>('.apercu')!;
+  if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    let x = 0, y = 0, cx = 0, cy = 0, actif = false;
+    const suivre = () => {
+      cx += (x - cx) * 0.14; cy += (y - cy) * 0.14;
+      apercu.style.transform = `translate(${cx + 28}px, ${cy - apercu.offsetHeight / 2}px)`;
+      if (actif || Math.abs(x - cx) > 0.5) requestAnimationFrame(suivre);
+    };
+    index.querySelectorAll<HTMLAnchorElement>('a[data-apercu]').forEach((a) => {
+      a.addEventListener('mouseenter', (e) => {
+        if (apercu.getAttribute('src') !== a.dataset.apercu) apercu.src = a.dataset.apercu!;
+        if (!actif) { cx = e.clientX; cy = e.clientY; }
+        x = e.clientX; y = e.clientY;
+        actif = true; apercu.classList.add('visible'); requestAnimationFrame(suivre);
+      });
+      a.addEventListener('mousemove', (e) => { x = e.clientX; y = e.clientY; });
+    });
+    index.addEventListener('mouseleave', () => { actif = false; apercu.classList.remove('visible'); });
+  }
 </script>

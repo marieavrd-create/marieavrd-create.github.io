@@ -38,71 +38,76 @@ const descriptionPage = projet.resume.length < 120 ? `${projet.resume} Projet de
 ---
 <Base titre={titrePage} description={descriptionPage} image={couverture.src} accent={projet.couleur} type="article">
   <article style={`--c: ${projet.couleur}`}>
-    <header class="cadre tete">
-      <a class="retour" href="/#projets">← Tous les projets</a>
-      <p class="numero" data-apparait><span class="point" /><span>{num}</span><span class="numero-cat">{projet.categorie}</span></p>
-      <div class="tete-grille">
-        <h1 class="titre-fin" data-apparait>
-          {avantMot !== null ? <>{avantMot}<Ellipse marge={0.16}><span class="it">{projet.mot}</span></Ellipse>{apresMot}</> : <Ellipse marge={0.16}>{projet.titre}</Ellipse>}
-        </h1>
-        <p class="resume" data-apparait data-delai="0.1">{projet.resume}</p>
-      </div>
-      <dl class="bandeau" data-apparait data-delai="0.15">
-        {bandeau.map(([k, v]) => (
-          <div><dt class="surtitre">{k}</dt><dd>{v}</dd></div>
-        ))}
-      </dl>
-    </header>
-
-    <figure class:list={['cadre couverture', ouverture.length > 1 && 'couverture-double']} data-apparait data-delai="0.2">
-      {ouverture.map((img) => <img src={img.src} alt={img.alt} fetchpriority="high" />)}
-    </figure>
-
-    <section class="cadre recit">
-      {projet.contexte && (
-        <div class="bloc" data-apparait>
-          <h2 class="surtitre">Le contexte</h2>
-          <p>{projet.contexte}</p>
+    <div class="cadre fiche">
+      <header class="tete">
+        <div class="tete-colle">
+          <a class="retour" href="/#projets">← Tous les projets</a>
+          <p class="numero" data-apparait><span class="point" /><span>{num}</span><span class="numero-cat">{projet.categorie}</span></p>
+          <h1 class="titre-fin" data-apparait>
+            {avantMot !== null ? <>{avantMot}<Ellipse marge={0.16}><span class="it">{projet.mot}</span></Ellipse>{apresMot}</> : <Ellipse marge={0.16}>{projet.titre}</Ellipse>}
+          </h1>
+          <p class="resume" data-apparait data-delai="0.1">{projet.resume}</p>
+          <dl class="bandeau" data-apparait data-delai="0.15">
+            {bandeau.map(([k, v]) => (
+              <div><dt class="surtitre">{k}</dt><dd>{v}</dd></div>
+            ))}
+          </dl>
+          <a class="contact-fiche" href="/contact">Un poste, un projet ? <span class="it">Écrivez-moi</span></a>
         </div>
-      )}
-      <div class="bloc" data-apparait>
-        <h2 class="surtitre">Réalisations</h2>
-        <ol class="taches">
-          {projet.taches.map((t) => <li>{t}</li>)}
-        </ol>
-        <ul class="etiquettes">
-          {projet.etiquettes.map((e) => <li class="pastille">{e}</li>)}
-        </ul>
+      </header>
+
+      <div class="contenu">
+        <figure class:list={['couverture', ouverture.length > 1 && 'couverture-double']} data-apparait data-delai="0.2">
+          {ouverture.map((img) => <img src={img.src} alt={img.alt} fetchpriority="high" />)}
+        </figure>
+
+        <section class="recit">
+          {projet.contexte && (
+            <div class="bloc" data-apparait>
+              <h2 class="surtitre">Le contexte</h2>
+              <p>{projet.contexte}</p>
+            </div>
+          )}
+          <div class="bloc" data-apparait>
+            <h2 class="surtitre">Réalisations</h2>
+            <ol class="taches">
+              {projet.taches.map((t) => <li>{t}</li>)}
+            </ol>
+            <ul class="etiquettes">
+              {projet.etiquettes.map((e) => <li class="pastille">{e}</li>)}
+            </ul>
+          </div>
+        </section>
+
+        <section class="galerie" aria-label="Visuels du projet">
+          {galerie.map((img) => (
+            <figure class={`vis vis-${img.format ?? 'moitie'}`} data-apparait>
+              {img.src.endsWith('.mp4') ? (
+                <video class="vis-film" src={img.src} poster={img.poster} muted loop playsinline preload="none" aria-label={img.alt} />
+              ) : (
+                <img src={img.src} alt={img.alt} loading="lazy" decoding="async" />
+              )}
+            </figure>
+          ))}
+        </section>
+
+        {projet.planche && (
+          <section class="planche" aria-labelledby="planche-titre">
+            <h2 id="planche-titre" class="surtitre">{projet.planche.titre}</h2>
+            <div class="planche-grille">
+              {projet.planche.items.map((it) => (
+                <figure>
+                  <img src={it.src} alt={it.alt} loading="lazy" decoding="async" />
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
-    </section>
+    </div>
 
     {projet.slug === 'deux-guerres-une-vie' && <Livre3D />}
     {projet.slug === 'e-square' && <EsquareScene />}
-
-    <section class="cadre galerie" aria-label="Visuels du projet">
-      {galerie.map((img) => (
-        <figure class={`vis vis-${img.format ?? 'moitie'}`} data-apparait>
-          {img.src.endsWith('.mp4') ? (
-            <video class="vis-film" src={img.src} poster={img.poster} muted loop playsinline preload="none" aria-label={img.alt} />
-          ) : (
-            <img src={img.src} alt={img.alt} loading="lazy" decoding="async" />
-          )}
-        </figure>
-      ))}
-    </section>
-
-    {projet.planche && (
-      <section class="cadre planche" aria-labelledby="planche-titre">
-        <h2 id="planche-titre" class="surtitre">{projet.planche.titre}</h2>
-        <div class="planche-grille">
-          {projet.planche.items.map((it) => (
-            <figure>
-              <img src={it.src} alt={it.alt} loading="lazy" decoding="async" />
-            </figure>
-          ))}
-        </div>
-      </section>
-    )}
 
     {projet.presentation && <Diaporama {...projet.presentation} couleur={projet.couleur} />}
     {projet.lecture && <Lecture {...projet.lecture} couleur={projet.couleur} />}
@@ -116,51 +121,60 @@ const descriptionPage = projet.resume.length < 120 ? `${projet.resume} Projet de
 </Base>
 
 <style>
-  .tete { padding-top: clamp(28px, 5vw, 64px); }
-  .retour { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.8125rem; text-decoration: none; color: var(--gris); }
+  /* Fiche à gauche qui reste à l'écran, visuels qui défilent à droite (idée reprise de yahyavision.com) */
+  .fiche {
+    display: grid; grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.6fr);
+    gap: clamp(32px, 4.5vw, 72px); align-items: start;
+    padding-top: clamp(28px, 4vw, 56px);
+  }
+  .tete { position: relative; height: 100%; }
+  .tete-colle {
+    position: sticky; top: clamp(20px, 3vw, 36px);
+    max-height: calc(100vh - clamp(40px, 6vw, 72px)); overflow-y: auto; scrollbar-width: none;
+    display: flex; flex-direction: column;
+  }
+  .tete-colle::-webkit-scrollbar { display: none; }
+  .retour { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.8125rem; text-decoration: none; color: var(--gris); width: fit-content; }
   .retour:hover { color: var(--encre); }
   .numero {
     display: flex; align-items: center; gap: 12px;
-    margin: clamp(22px, 4vw, 46px) 0 clamp(16px, 2.4vw, 28px);
+    margin: clamp(16px, 2.4vw, 32px) 0 clamp(14px, 1.8vw, 22px);
     font-size: 0.9375rem; font-weight: 450; font-variant-numeric: tabular-nums;
   }
   .numero-cat { color: var(--gris); font-weight: 400; }
-  .tete-grille { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--gouttiere) clamp(24px, 5vw, 80px); align-items: end; }
-  h1 { font-size: clamp(2.75rem, 7.6vw, 7rem); text-wrap: balance; }
+  h1 { font-size: clamp(2.5rem, 4.4vw, 4.5rem); text-wrap: balance; }
   h1 :global(.ellipse) { white-space: normal; }
-  .resume { margin: 0; font-size: clamp(1rem, 1.3vw, 1.125rem); line-height: 1.6; max-width: 46ch; }
+  .resume { margin: clamp(18px, 2vw, 28px) 0 0; font-size: clamp(0.9375rem, 1.1vw, 1.0625rem); line-height: 1.6; max-width: 46ch; }
 
-  .bandeau {
-    display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: var(--gouttiere);
-    margin: clamp(32px, 5vw, 56px) 0 0; padding: 14px 0; border-top: 1px solid var(--encre); border-bottom: 1px solid var(--filet);
-  }
-  .bandeau { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
-  .bandeau dt { margin-bottom: 6px; }
+  .bandeau { margin: clamp(24px, 3vw, 40px) 0 0; border-top: 1px solid var(--encre); }
+  .bandeau div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--filet); }
+  .bandeau dt { padding-top: 0.15em; }
   .bandeau dd { margin: 0; font-size: 0.8125rem; line-height: 1.45; }
+  .contact-fiche { margin-top: 22px; font-size: 0.8125rem; color: var(--gris); text-decoration: none; width: fit-content; }
+  .contact-fiche .it { color: var(--encre); font-size: 1.05em; }
+  .contact-fiche:hover .it { text-decoration: underline; }
 
-  .couverture { margin: clamp(28px, 4vw, 48px) auto 0; }
+  .contenu { min-width: 0; }
+  .couverture { margin: 0; }
   .couverture img { width: 100%; border-radius: var(--rayon); background: var(--fond-2); }
   .couverture-double { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gouttiere); }
 
-  .recit {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 80px);
-    margin-top: clamp(64px, 9vw, 128px);
-  }
+  .recit { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 4vw, 56px); margin-top: clamp(48px, 6vw, 88px); max-width: 62ch; }
   .bloc h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; color: var(--encre); }
-  .bloc p { margin: 0; font-size: clamp(1.0625rem, 1.5vw, 1.375rem); line-height: 1.5; font-weight: 350; letter-spacing: -0.005em; }
+  .bloc p { margin: 0; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.5; font-weight: 350; letter-spacing: -0.005em; }
   .taches { list-style: none; margin: 0; padding: 0; counter-reset: t; }
   .taches li {
     counter-increment: t; display: grid; grid-template-columns: 2.25rem 1fr; gap: 8px;
     padding: 10px 0; border-bottom: 1px solid var(--filet);
-    font-size: clamp(1rem, 1.25vw, 1.1875rem); line-height: 1.45; font-weight: 350;
+    font-size: clamp(1rem, 1.2vw, 1.125rem); line-height: 1.45; font-weight: 350;
   }
   .taches li:first-child { border-top: 1px solid var(--filet); }
   .taches li::before { content: counter(t, decimal-leading-zero); font-size: 0.75rem; color: var(--gris); padding-top: 0.3em; font-variant-numeric: tabular-nums; }
   .etiquettes { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 24px 0 0; padding: 0; }
 
   .galerie {
-    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px) var(--gouttiere);
-    margin-top: clamp(64px, 9vw, 128px); align-items: start;
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(16px, 2.2vw, 32px) var(--gouttiere);
+    margin-top: clamp(48px, 6vw, 88px); align-items: start;
   }
   .vis { margin: 0; }
   .vis img, .vis video { display: block; width: 100%; border-radius: var(--rayon); background: var(--fond-2); }
@@ -168,7 +182,7 @@ const descriptionPage = projet.resume.length < 120 ? `${projet.resume} Projet de
   .vis-moitie { grid-column: span 3; }
   .vis-tiers { grid-column: span 2; }
 
-  .planche { margin-top: clamp(64px, 9vw, 128px); }
+  .planche { margin-top: clamp(48px, 6vw, 88px); }
   .planche-grille {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 20px;
     border-top: 1px solid var(--filet); border-left: 1px solid var(--filet); border-radius: var(--rayon); overflow: hidden;
@@ -187,9 +201,13 @@ const descriptionPage = projet.resume.length < 120 ? `${projet.resume} Projet de
   .suivant a { font-size: clamp(2.25rem, 6vw, 5.5rem); text-decoration: none; width: fit-content; }
   .suivant a:hover { color: var(--gris); }
 
+  /* Sur tablette et téléphone, la fiche reprend sa place au-dessus des visuels */
+  @media (max-width: 960px) {
+    .fiche { grid-template-columns: 1fr; }
+    .tete-colle { position: static; max-height: none; overflow: visible; }
+    h1 { font-size: clamp(2.75rem, 9vw, 5rem); }
+  }
   @media (max-width: 760px) {
-    .tete-grille, .recit { grid-template-columns: 1fr; }
-    .bandeau { grid-template-columns: 1fr 1fr; }
     .vis-moitie, .vis-tiers { grid-column: 1 / -1; }
     .couverture-double { grid-template-columns: 1fr; }
     .planche-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
