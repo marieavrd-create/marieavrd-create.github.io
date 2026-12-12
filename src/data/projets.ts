@@ -242,7 +242,7 @@ export const projets: Projet[] = [
     ],
     avantApres: {
       avant: { src: '/projets/we-love-green/officielle-2021.webp', alt: 'Affiche officielle We Love Green 2021 : île végétale dans le ciel, logotype vert et programmation' },
-      apres: { src: '/projets/we-love-green/01.webp', alt: 'Ma proposition : logotype en relief sur un disque vinyle, fond jaune, programmation et partenaires' },
+      apres: { src: '/projets/we-love-green/01-comparaison.webp', alt: 'Ma proposition : logotype en relief sur un disque vinyle, fond jaune, programmation et partenaires' },
       etiquettes: ['Affiche officielle', 'Ma proposition'],
       texte: 'L’affiche officielle de l’édition 2021 face à ma proposition : même festival, même programmation, une identité inspirée des années 1970.',
       portrait: true,

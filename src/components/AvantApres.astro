@@ -39,7 +39,7 @@ const { avant, apres, couleur, titre = 'Avant,', mot = 'après', texte, etiquett
   .tete h2 { margin: 0; font-size: clamp(2rem, 4.6vw, 4rem); }
   .avap-portrait { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--gouttiere) clamp(24px, 5vw, 80px); align-items: end; }
   .avap-portrait .tete { flex-direction: column; align-items: start; margin: 0; }
-  .avap-portrait .comparateur { width: min(100%, calc(84svh * 0.707)); justify-self: end; }
+  .avap-portrait .comparateur { width: min(100%, calc(84svh * 0.75)); justify-self: end; }
   @media (max-width: 760px) { .avap-portrait { grid-template-columns: 1fr; } .avap-portrait .comparateur { justify-self: center; } }
   .tete p { margin: 0; max-width: 36ch; font-size: 0.875rem; line-height: 1.5; color: var(--gris); }
 
