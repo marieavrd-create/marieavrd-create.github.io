@@ -1,0 +1,540 @@
+---
+// La charte du logo Achylles, à parcourir comme un petit site de marque :
+// construction tracée, versions en onglets, essai sur fond, zone de protection,
+// tailles minimum, couleurs (clic = copier) et usages à éviter.
+// Inspiré des chartes livrées en portail web ; les logos sont redessinés en SVG.
+import '@fontsource/montserrat/500.css';
+import '@fontsource/montserrat/700.css';
+
+const couleurs = [
+  { nom: 'Bleu Achylles', hex: '#00B0F8', role: 'Le A, les immeubles' },
+  { nom: 'Bleu nuit', hex: '#00449A', role: 'Le relief du A' },
+  { nom: 'Jaune clé', hex: '#F8D000', role: 'La clé, la tour' },
+  { nom: 'Jaune soleil', hex: '#F8B000', role: 'Fonds, papeterie' },
+  { nom: 'Anthracite', hex: '#2A2C2B', role: 'Texte, fond sombre' },
+  { nom: 'Blanc', hex: '#FFFFFF', role: 'Fond clair' },
+];
+
+const fonds = [
+  { id: 'blanc', nom: 'Blanc' },
+  { id: 'sombre', nom: 'Anthracite' },
+  { id: 'bleu', nom: 'Bleu' },
+  { id: 'jaune', nom: 'Jaune' },
+];
+
+const sections = ['Construction', 'Versions', 'Essai', 'Zone de protection', 'Taille minimum', 'Couleurs', 'À éviter'];
+const ancre = (s: string) => 'charte-' + s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]+/g, '-');
+---
+<section class="cadre charte" aria-labelledby="charte-titre" data-charte>
+  <!-- Les deux logos, dessinés une fois et réutilisés partout (couleurs par variables CSS) -->
+  <svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="ach-cle" viewBox="0 0 236 216">
+        <path d="M136 12 L226 208 H180 L136 112 L92 208 H46 Z" fill="var(--a2)" transform="translate(6 0)" />
+        <path d="M136 12 L226 208 H180 L136 112 L92 208 H46 Z" fill="var(--a)" />
+        <g fill="var(--k)">
+          <path fill-rule="evenodd" d="M12 152a22 22 0 1 0 44 0a22 22 0 1 0 -44 0Z M21.5 152a12.5 12.5 0 1 0 25 0a12.5 12.5 0 1 0 -25 0Z" />
+          <rect x="54" y="146" width="98" height="12" />
+          <rect x="58" y="140" width="7" height="24" rx="2" />
+          <rect x="122" y="156" width="10" height="22" />
+          <rect x="136" y="156" width="10" height="16" />
+        </g>
+      </symbol>
+      <clipPath id="ach-coupe"><path d="M0 0H240V150Q120 178 0 150Z" /></clipPath>
+      <symbol id="ach-immeuble" viewBox="0 0 240 210">
+        <g clip-path="url(#ach-coupe)">
+          <g fill="var(--a)">
+            <path d="M42 170V92a8 8 0 0 1 16 0V170Z" />
+            <path d="M68 170V62a9 9 0 0 1 18 0V170Z" />
+            <path d="M154 170V62a9 9 0 0 1 18 0V170Z" />
+            <path d="M182 170V92a8 8 0 0 1 16 0V170Z" />
+          </g>
+          <path fill="var(--k)" fill-rule="evenodd" d="M96 170V38a24 24 0 0 1 48 0V170Z M113 92V44a7 7 0 0 1 14 0V92Z M113 106H127V170H113Z" />
+        </g>
+        <path fill="var(--a)" d="M36 165Q120 179 204 165Q120 207 36 165Z" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="tete" data-apparait>
+    <h2 id="charte-titre" class="titre-fin">La charte <span class="it">du logo</span></h2>
+    <p>Construction, versions, couleurs et usages à éviter, réunis comme dans une charte livrée en ligne.</p>
+  </div>
+
+  <div class="portail" data-apparait>
+    <!-- 01 Construction -->
+    <article class="partie" id={ancre(sections[0])} data-partie={sections[0]}>
+      <header class="partie-tete">
+        <h3>Construction</h3>
+        <p>Le A est un triangle posé sur sa base. La tige de la clé devient sa barre : la clé ouvre le A.</p>
+      </header>
+      <div class="carte carte-construction">
+        <svg class="trace" viewBox="-10 -20 330 262" role="img" aria-label="Construction du logo : grille, triangle du A, axe de la clé et anneau" data-trace>
+          <g class="grille">
+            {Array.from({ length: 21 }, (_, i) => <line x1={-10 + i * 12.8} y1="0" x2={-10 + i * 12.8} y2="230" />)}
+            {Array.from({ length: 19 }, (_, i) => <line x1="-10" y1={i * 12.8} x2="246" y2={i * 12.8} />)}
+          </g>
+          <g class="guides">
+            <line x1="-10" y1="12" x2="246" y2="12" pathLength="1" />
+            <line x1="-10" y1="208" x2="246" y2="208" pathLength="1" />
+            <line x1="-10" y1="152" x2="246" y2="152" pathLength="1" />
+            <line x1="150" y1="-18" x2="36" y2="230" pathLength="1" />
+            <line x1="122" y1="-18" x2="236" y2="230" pathLength="1" />
+            <circle cx="34" cy="152" r="34" pathLength="1" />
+          </g>
+          <g class="contours">
+            <path d="M136 12 L226 208 H180 L136 112 L92 208 H46 Z" pathLength="1" />
+            <path d="M12 152a22 22 0 1 0 44 0a22 22 0 1 0 -44 0Z" pathLength="1" />
+            <path d="M54 146H152V158H146V172H136V158H132V178H122V158H54Z" pathLength="1" />
+          </g>
+          <g class="plein" style="--a:#00B0F8;--a2:#00449A;--k:#F8D000">
+            <use href="#ach-cle" x="0" y="0" width="236" height="216" />
+          </g>
+          <g class="cotes">
+            <text x="254" y="14.5">sommet</text>
+            <text x="254" y="154.5">axe de la clé</text>
+            <text x="254" y="210.5">ligne de base</text>
+          </g>
+        </svg>
+        <button type="button" class="rejouer" data-rejouer>Rejouer le tracé <span aria-hidden="true">↻</span></button>
+      </div>
+    </article>
+
+    <!-- 02 Versions -->
+    <article class="partie" id={ancre(sections[1])} data-partie={sections[1]}>
+      <header class="partie-tete">
+        <h3>Versions</h3>
+        <p>La clé est la version principale. L'immeuble, seconde piste, reprend le A en négatif dans une tour.</p>
+      </header>
+      <div class="carte carte-versions" data-onglets>
+        <div class="onglets" role="tablist" aria-label="Versions du logo">
+          <button type="button" role="tab" aria-selected="true" aria-controls="v-cle" id="o-cle">Clé</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="v-imm" id="o-imm" tabindex="-1">Immeuble</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="v-sym" id="o-sym" tabindex="-1">Symbole seul</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="v-mono" id="o-mono" tabindex="-1">Une couleur</button>
+        </div>
+        <div class="vue-logo" role="tabpanel" id="v-cle" aria-labelledby="o-cle">
+          <div class="bloc-marque horizontal marque-couleur">
+            <svg class="symbole" viewBox="0 0 236 216" aria-hidden="true"><use href="#ach-cle" /></svg>
+            <span class="mot">ACHYLLES</span>
+          </div>
+          <span class="etiquette">Principale</span>
+        </div>
+        <div class="vue-logo" role="tabpanel" id="v-imm" aria-labelledby="o-imm" hidden>
+          <div class="bloc-marque vertical marque-couleur">
+            <svg class="symbole" viewBox="0 0 240 210" aria-hidden="true"><use href="#ach-immeuble" /></svg>
+            <span class="mot">ACHYLLES</span>
+            <span class="signature-marque">Le copilote de votre projet d'achat immobilier</span>
+          </div>
+          <span class="etiquette">Seconde piste</span>
+        </div>
+        <div class="vue-logo" role="tabpanel" id="v-sym" aria-labelledby="o-sym" hidden>
+          <div class="bloc-marque marque-couleur">
+            <svg class="symbole grand" viewBox="0 0 236 216" aria-hidden="true"><use href="#ach-cle" /></svg>
+          </div>
+          <span class="etiquette">Icône d'application, avatar</span>
+        </div>
+        <div class="vue-logo" role="tabpanel" id="v-mono" aria-labelledby="o-mono" hidden>
+          <div class="bloc-marque horizontal marque-mono">
+            <svg class="symbole" viewBox="0 0 236 216" aria-hidden="true"><use href="#ach-cle" /></svg>
+            <span class="mot">ACHYLLES</span>
+          </div>
+          <span class="etiquette">Gravure, relief, broderie</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 03 Essai -->
+    <article class="partie" id={ancre(sections[2])} data-partie={sections[2]}>
+      <header class="partie-tete">
+        <h3>Essai</h3>
+        <p>Choisissez un fond : le logo prend la version prévue pour lui.</p>
+      </header>
+      <div class="carte carte-essai" data-essai data-fond="blanc">
+        <div class="scene-essai">
+          <div class="bloc-marque vertical">
+            <svg class="symbole" viewBox="0 0 236 216" aria-hidden="true"><use href="#ach-cle" /></svg>
+            <span class="mot">ACHYLLES</span>
+            <span class="signature-marque">Le copilote de votre projet d'achat immobilier</span>
+          </div>
+        </div>
+        <div class="choix" role="radiogroup" aria-label="Couleur du fond">
+          {fonds.map((f, i) => (
+            <button type="button" role="radio" aria-checked={i === 0 ? 'true' : 'false'} data-choix={f.id} class={`pion pion-${f.id}`}>
+              <span class="pion-rond" aria-hidden="true" />{f.nom}
+            </button>
+          ))}
+        </div>
+      </div>
+    </article>
+
+    <!-- 04 Zone de protection -->
+    <article class="partie" id={ancre(sections[3])} data-partie={sections[3]}>
+      <header class="partie-tete">
+        <h3>Zone de protection</h3>
+        <p>Autour du logo, un espace libre égal à x, le diamètre de l'anneau de la clé. Rien n'y entre.</p>
+      </header>
+      <div class="carte carte-zone">
+        <div class="zone">
+          <span class="x x-haut">x</span><span class="x x-gauche">x</span><span class="x x-droite">x</span><span class="x x-bas">x</span>
+          <div class="bloc-marque horizontal marque-couleur">
+            <svg class="symbole" viewBox="0 0 236 216" aria-hidden="true"><use href="#ach-cle" /></svg>
+            <span class="mot">ACHYLLES</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 05 Taille minimum -->
+    <article class="partie" id={ancre(sections[4])} data-partie={sections[4]}>
+      <header class="partie-tete">
+        <h3>Taille minimum</h3>
+        <p>En dessous, la clé ne se lit plus : on passe au symbole seul, puis à la version une couleur.</p>
+      </header>
+      <div class="carte carte-tailles">
+        <figure>
+          <div class="bloc-marque horizontal marque-couleur" style="font-size: 2.25rem"><svg class="symbole" viewBox="0 0 236 216" aria-hidden="true"><use href="#ach-cle" /></svg><span class="mot">ACHYLLES</span></div>
+          <figcaption>Logo complet<br /><b>120 px · 30 mm</b></figcaption>
+        </figure>
+        <figure>
+          <div class="bloc-marque horizontal marque-couleur" style="font-size: 1.125rem"><svg class="symbole" viewBox="0 0 236 216" aria-hidden="true"><use href="#ach-cle" /></svg><span class="mot">ACHYLLES</span></div>
+          <figcaption>Minimum du logo complet<br /><b>80 px · 20 mm</b></figcaption>
+        </figure>
+        <figure>
+          <div class="bloc-marque marque-couleur"><svg class="symbole" viewBox="0 0 236 216" aria-hidden="true" style="width: 24px"><use href="#ach-cle" /></svg></div>
+          <figcaption>Minimum du symbole<br /><b>24 px · 8 mm</b></figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- 06 Couleurs -->
+    <article class="partie" id={ancre(sections[5])} data-partie={sections[5]}>
+      <header class="partie-tete">
+        <h3>Couleurs</h3>
+        <p>Le bleu de la confiance, le jaune de la clé remise. Cliquez sur une couleur pour copier son code.</p>
+      </header>
+      <ul class="carte nuancier">
+        {couleurs.map((c) => (
+          <li>
+            <button type="button" class="nuance" style={`--n: ${c.hex}`} data-copie={c.hex} aria-label={`${c.nom}, ${c.hex}, copier le code`}>
+              <span class="nuance-pave" aria-hidden="true" />
+              <span class="nuance-nom">{c.nom}</span>
+              <span class="nuance-hex" data-hex>{c.hex}</span>
+              <span class="nuance-role">{c.role}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p class="annonce" role="status" aria-live="polite" data-annonce></p>
+    </article>
+
+    <!-- 07 À éviter -->
+    <article class="partie" id={ancre(sections[6])} data-partie={sections[6]}>
+      <header class="partie-tete">
+        <h3>À éviter</h3>
+        <p>Le logo ne se déforme pas, ne pivote pas et ne change pas de couleurs.</p>
+      </header>
+      <ul class="carte erreurs">
+        <li>
+          <div class="cas"><div class="bloc-marque marque-couleur deforme"><svg class="symbole" viewBox="0 0 236 216" aria-hidden="true"><use href="#ach-cle" /></svg></div></div>
+          <p><span class="non" aria-hidden="true">✕</span> Ne pas l'étirer</p>
+        </li>
+        <li>
+          <div class="cas"><div class="bloc-marque marque-couleur pivote"><svg class="symbole" viewBox="0 0 236 216" aria-hidden="true"><use href="#ach-cle" /></svg></div></div>
+          <p><span class="non" aria-hidden="true">✕</span> Ne pas le faire pivoter</p>
+        </li>
+        <li>
+          <div class="cas"><div class="bloc-marque marque-inverse"><svg class="symbole" viewBox="0 0 236 216" aria-hidden="true"><use href="#ach-cle" /></svg></div></div>
+          <p><span class="non" aria-hidden="true">✕</span> Ne pas inverser les couleurs</p>
+        </li>
+        <li>
+          <div class="cas cas-jaune"><div class="bloc-marque marque-couleur"><svg class="symbole" viewBox="0 0 236 216" aria-hidden="true"><use href="#ach-cle" /></svg></div></div>
+          <p><span class="non" aria-hidden="true">✕</span> Pas de clé jaune sur fond jaune</p>
+        </li>
+      </ul>
+    </article>
+
+    <!-- Barre flottante : où l'on est, section précédente et suivante -->
+    <nav class="pilule" aria-label="Sections de la charte">
+      <button type="button" data-pas="-1" aria-label="Section précédente">←</button>
+      <span class="fil"><span class="fil-marque">Achylles</span> / <span data-courante>{sections[0]}</span></span>
+      <button type="button" data-pas="1" aria-label="Section suivante">→</button>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .charte { margin-top: clamp(64px, 9vw, 128px); }
+  .tete { display: flex; justify-content: space-between; align-items: end; gap: 16px 24px; flex-wrap: wrap; }
+  .tete h2 { margin: 0; font-size: clamp(2rem, 4.6vw, 4rem); }
+  .tete p { margin: 0; max-width: 36ch; font-size: 0.875rem; line-height: 1.5; color: var(--gris); }
+
+  .portail {
+    position: relative; margin-top: clamp(24px, 3vw, 40px);
+    padding: clamp(16px, 3vw, 40px) clamp(12px, 3vw, 40px) 0;
+    background: var(--fond-2); border-radius: var(--rayon);
+    display: grid; gap: clamp(48px, 6vw, 88px);
+  }
+  .partie { scroll-margin-top: 90px; }
+  .partie-tete {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px clamp(24px, 4vw, 64px);
+    align-items: end; margin-bottom: clamp(14px, 1.6vw, 20px);
+  }
+  .partie-tete h3 { margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 300; letter-spacing: -0.03em; line-height: 1; }
+  .partie-tete p { margin: 0; max-width: 46ch; font-size: 0.875rem; line-height: 1.5; color: var(--gris); }
+
+  .carte { position: relative; margin: 0; background: #fff; border-radius: 10px; }
+
+  /* Bloc de marque : couleurs par variables, reprises par les <use> */
+  .bloc-marque { --a: #00B0F8; --a2: #00449A; --k: #F8D000; --t: #2A2C2B; display: inline-flex; align-items: center; gap: 0.45em; font-size: clamp(1.5rem, 4vw, 3.25rem); color: var(--t); }
+  .bloc-marque.vertical { flex-direction: column; gap: 0.3em; text-align: center; }
+  .symbole { display: block; width: 1.9em; height: auto; overflow: visible; }
+  .vertical .symbole { width: 2.6em; }
+  .symbole.grand { width: clamp(120px, 20vw, 220px); }
+  .mot { font-family: 'Montserrat', var(--sans); font-weight: 500; letter-spacing: 0.04em; line-height: 1; }
+  .signature-marque { font-family: 'Montserrat', var(--sans); font-weight: 700; font-size: 0.26em; line-height: 1.3; max-width: 17em; color: var(--s, #00B0F8); }
+  .marque-mono { --a: #2A2C2B; --a2: #2A2C2B; --k: #2A2C2B; }
+  .marque-inverse { --a: #F8D000; --a2: #F8B000; --k: #00B0F8; }
+
+  /* 01 Construction */
+  .carte-construction { display: grid; place-items: center; padding: clamp(20px, 4vw, 48px); }
+  .trace { width: min(100%, 520px); height: auto; overflow: visible; }
+  .grille line { stroke: #e9eef3; stroke-width: 0.5; }
+  .guides line, .guides circle { fill: none; stroke: #00B0F8; stroke-width: 0.7; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0.7; }
+  .contours path { fill: none; stroke: #2A2C2B; stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .plein { opacity: 0; }
+  .cotes text { font-size: 7.5px; fill: var(--gris); text-anchor: start; opacity: 0; font-family: var(--sans); }
+  .trace.joue .guides line, .trace.joue .guides circle { transition: stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1); stroke-dashoffset: 0; }
+  .trace.joue .guides > :nth-child(2) { transition-delay: 0.1s; }
+  .trace.joue .guides > :nth-child(3) { transition-delay: 0.2s; }
+  .trace.joue .guides > :nth-child(4) { transition-delay: 0.3s; }
+  .trace.joue .guides > :nth-child(5) { transition-delay: 0.4s; }
+  .trace.joue .guides > :nth-child(6) { transition-delay: 0.5s; }
+  .trace.joue .contours path { transition: stroke-dashoffset 1.3s cubic-bezier(0.4, 0, 0.2, 1) 0.9s; stroke-dashoffset: 0; }
+  .trace.joue .contours path:nth-child(2) { transition-delay: 1.1s; }
+  .trace.joue .contours path:nth-child(3) { transition-delay: 1.3s; }
+  .trace.joue .plein { transition: opacity 0.9s ease 2.5s; opacity: 1; }
+  .trace.joue .contours { transition: opacity 0.6s ease 3.1s; opacity: 0; }
+  .trace.joue .guides { transition: opacity 0.8s ease 3.1s; opacity: 0.45; }
+  .trace.joue .cotes text { transition: opacity 0.6s ease 1s; opacity: 1; }
+  .rejouer {
+    position: absolute; bottom: 12px; right: 12px; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px;
+    border: 1px solid var(--filet); border-radius: 999px; background: #fff; color: var(--encre); font: inherit; font-size: 0.75rem; cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .rejouer:hover { background: var(--encre); color: var(--fond); }
+
+  /* 02 Versions */
+  .carte-versions { min-height: clamp(280px, 34vw, 440px); display: grid; }
+  .onglets { position: absolute; top: 12px; left: 12px; z-index: 1; display: flex; flex-wrap: wrap; gap: 2px; padding: 3px; background: var(--fond-2); border-radius: 999px; }
+  .onglets button {
+    min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--gris);
+    font: inherit; font-size: 0.75rem; cursor: pointer; transition: background 0.2s, color 0.2s;
+  }
+  .onglets button:hover { color: var(--encre); }
+  .onglets button[aria-selected='true'] { background: #fff; color: var(--encre); }
+  .vue-logo { display: grid; place-items: center; padding: 64px 20px 44px; }
+  .vue-logo[hidden] { display: none; }
+  .vue-logo.entre .bloc-marque { animation: entre 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  @keyframes entre { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .etiquette { position: absolute; left: 14px; bottom: 12px; font-size: 0.75rem; color: var(--gris); }
+
+  /* 03 Essai */
+  .carte-essai { overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .scene-essai { display: grid; place-items: center; min-height: clamp(260px, 30vw, 380px); padding: 32px 20px; background: var(--fe, #fff); transition: background 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+  .scene-essai .bloc-marque { font-size: clamp(1.25rem, 3vw, 2.5rem); transition: color 0.5s; }
+  .scene-essai .bloc-marque :global(*) { transition: fill 0.5s; }
+  [data-fond='blanc'] { --fe: #fff; }
+  [data-fond='sombre'] { --fe: #2A2C2B; }
+  [data-fond='sombre'] .bloc-marque { --t: #fff; --s: #F8D000; }
+  [data-fond='bleu'] { --fe: #00B0F8; }
+  [data-fond='bleu'] .bloc-marque { --a: #fff; --a2: #00449A; --k: #F8D000; --t: #fff; --s: #fff; }
+  [data-fond='jaune'] { --fe: #F8B000; }
+  [data-fond='jaune'] .bloc-marque { --a: #2A2C2B; --a2: #2A2C2B; --k: #2A2C2B; --t: #2A2C2B; --s: #2A2C2B; }
+  .choix { display: grid; align-content: center; gap: 6px; padding: 16px clamp(14px, 2vw, 24px); border-left: 1px solid var(--filet); }
+  .pion {
+    display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 14px 0 8px; border: 1px solid transparent; border-radius: 999px;
+    background: transparent; color: var(--encre); font: inherit; font-size: 0.8125rem; cursor: pointer; text-align: left;
+  }
+  .pion:hover { background: var(--fond-2); }
+  .pion[aria-checked='true'] { border-color: var(--encre); }
+  .pion-rond { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.12); }
+  .pion-blanc .pion-rond { background: #fff; }
+  .pion-sombre .pion-rond { background: #2A2C2B; }
+  .pion-bleu .pion-rond { background: #00B0F8; }
+  .pion-jaune .pion-rond { background: #F8B000; }
+
+  /* 04 Zone de protection */
+  .carte-zone { display: grid; place-items: center; padding: clamp(28px, 5vw, 64px) 16px; }
+  .zone {
+    --x: 0.78em; position: relative; font-size: clamp(1.25rem, 3.4vw, 2.75rem); padding: var(--x);
+    background: repeating-linear-gradient(45deg, rgba(0, 176, 248, 0.10) 0 1px, transparent 1px 7px);
+    outline: 1px dashed #00B0F8;
+  }
+  .zone .bloc-marque { font-size: inherit; background: #fff; outline: 1px solid rgba(0, 176, 248, 0.5); }
+  .x { position: absolute; font-family: var(--italique); font-style: italic; font-size: 0.875rem; color: #0077b0; line-height: 1; }
+  .x-haut { top: calc(var(--x) / 2 - 0.45em); left: 50%; }
+  .x-bas { bottom: calc(var(--x) / 2 - 0.45em); left: 50%; }
+  .x-gauche { left: calc(var(--x) / 2 - 0.25em); top: calc(50% - 0.45em); }
+  .x-droite { right: calc(var(--x) / 2 - 0.25em); top: calc(50% - 0.45em); }
+
+  /* 05 Taille minimum */
+  .carte-tailles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .carte-tailles figure { display: grid; grid-template-rows: 1fr auto; justify-items: center; gap: 16px; margin: 0; padding: clamp(24px, 3.5vw, 44px) 12px 18px; }
+  .carte-tailles figure + figure { border-left: 1px solid var(--filet); }
+  .carte-tailles .bloc-marque { align-self: center; }
+  .carte-tailles figcaption { font-size: 0.75rem; line-height: 1.5; color: var(--gris); text-align: center; }
+  .carte-tailles b { font-weight: 450; color: var(--encre); font-variant-numeric: tabular-nums; }
+
+  /* 06 Couleurs */
+  .nuancier { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: hidden; }
+  .nuancier li { min-width: 0; }
+  .nuance {
+    display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; width: 100%; height: 100%; padding: 0 0 16px; border: 0; background: #fff;
+    color: var(--encre); font: inherit; text-align: left; cursor: pointer;
+  }
+  .nuance-pave { grid-column: 1 / -1; height: clamp(72px, 9vw, 120px); margin-bottom: 12px; background: var(--n); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.07); transition: height 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .nuance:hover .nuance-pave { height: clamp(84px, 10.5vw, 136px); }
+  .nuance-nom { padding-left: 14px; font-size: 0.8125rem; font-weight: 450; }
+  .nuance-hex { padding-right: 14px; font-size: 0.75rem; font-variant-numeric: tabular-nums; color: var(--gris); }
+  .nuance-role { grid-column: 1 / -1; padding-left: 14px; font-size: 0.75rem; color: var(--gris); }
+  .nuance:focus-visible { outline: 2px solid var(--encre); outline-offset: -4px; }
+  .annonce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* 07 À éviter */
+  .erreurs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .erreurs li + li { border-left: 1px solid var(--filet); }
+  .cas { display: grid; place-items: center; aspect-ratio: 4 / 3; margin: 10px; border-radius: 6px; overflow: hidden; }
+  .cas .bloc-marque { font-size: clamp(1.75rem, 3.4vw, 3rem); }
+  .cas-jaune { background: #F8B000; }
+  .deforme { transform: scaleX(1.55) scaleY(0.8); }
+  .pivote { transform: rotate(-24deg); }
+  .erreurs p { display: flex; align-items: center; gap: 8px; margin: 0; padding: 4px 14px 16px; font-size: 0.8125rem; }
+  .non { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #e5484d; color: #fff; font-size: 0.625rem; flex: none; }
+
+  /* Barre flottante */
+  .pilule {
+    position: sticky; bottom: 18px; z-index: 2; justify-self: center; margin: calc(-1 * clamp(24px, 3vw, 56px)) 0 18px;
+    display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--filet); font-size: 0.8125rem;
+  }
+  .pilule button {
+    width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: var(--encre); font: inherit; cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .pilule button:hover:not(:disabled) { background: var(--encre); color: var(--fond); }
+  .pilule button:disabled { opacity: 0.3; cursor: default; }
+  .fil { padding: 0 8px; white-space: nowrap; color: var(--gris); }
+  .fil-marque { color: var(--encre); }
+  [data-courante] { color: var(--encre); font-weight: 450; }
+
+  .charte button:focus-visible { outline: 2px solid var(--encre); outline-offset: 2px; }
+
+  @media (max-width: 760px) {
+    .partie-tete { grid-template-columns: 1fr; }
+    .carte-essai { grid-template-columns: 1fr; }
+    .choix { grid-template-columns: repeat(2, minmax(0, 1fr)); border-left: 0; border-top: 1px solid var(--filet); }
+    .carte-tailles { grid-template-columns: 1fr; }
+    .carte-tailles figure + figure { border-left: 0; border-top: 1px solid var(--filet); }
+    .nuancier { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .erreurs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .erreurs li:nth-child(3) { border-left: 0; }
+    .erreurs li:nth-child(n + 3) { border-top: 1px solid var(--filet); }
+    .onglets button { padding: 0 10px; }
+    .cotes { display: none; }
+    .trace { margin-bottom: 36px; }
+    .vue-logo { padding-top: 96px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .guides line, .guides circle, .contours path { stroke-dashoffset: 0; }
+    .plein, .cotes text { opacity: 1; }
+    .contours { opacity: 0; }
+    .trace *, .scene-essai, .scene-essai *, .nuance-pave { transition: none !important; }
+    .vue-logo.entre .bloc-marque { animation: none; }
+    .rejouer { display: none; }
+  }
+</style>
+
+<script>
+  const charte = document.querySelector<HTMLElement>('[data-charte]');
+  if (charte) {
+    const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 01 · Le tracé se joue quand la construction entre à l'écran
+    const trace = charte.querySelector<SVGElement>('[data-trace]');
+    if (trace && !calme) {
+      const io = new IntersectionObserver((e) => {
+        if (e[0].isIntersecting) { trace.classList.add('joue'); io.disconnect(); }
+      }, { threshold: 0.45 });
+      io.observe(trace);
+      charte.querySelector('[data-rejouer]')?.addEventListener('click', () => {
+        trace.classList.remove('joue');
+        void trace.getBoundingClientRect();
+        requestAnimationFrame(() => trace.classList.add('joue'));
+      });
+    }
+
+    // 02 · Onglets des versions (flèches gauche / droite au clavier)
+    const onglets = [...charte.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const choisir = (o: HTMLButtonElement) => {
+      onglets.forEach((b) => {
+        const actif = b === o;
+        b.setAttribute('aria-selected', String(actif));
+        b.tabIndex = actif ? 0 : -1;
+        const p = charte.querySelector<HTMLElement>('#' + b.getAttribute('aria-controls'));
+        if (p) { p.hidden = !actif; p.classList.toggle('entre', actif); }
+      });
+    };
+    onglets.forEach((o, i) => {
+      o.addEventListener('click', () => choisir(o));
+      o.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        const n = onglets[(i + d + onglets.length) % onglets.length];
+        n.focus(); choisir(n);
+      });
+    });
+
+    // 03 · Essai sur fond
+    const essai = charte.querySelector<HTMLElement>('[data-essai]');
+    const pions = [...charte.querySelectorAll<HTMLButtonElement>('[data-choix]')];
+    pions.forEach((p) => p.addEventListener('click', () => {
+      essai?.setAttribute('data-fond', p.dataset.choix!);
+      pions.forEach((q) => q.setAttribute('aria-checked', String(q === p)));
+    }));
+
+    // 06 · Clic sur une couleur : copie du code
+    const annonce = charte.querySelector<HTMLElement>('[data-annonce]');
+    charte.querySelectorAll<HTMLButtonElement>('[data-copie]').forEach((b) => b.addEventListener('click', async () => {
+      const hex = b.dataset.copie!;
+      const champ = b.querySelector<HTMLElement>('[data-hex]')!;
+      try { await navigator.clipboard.writeText(hex); champ.textContent = 'Copié'; } catch { champ.textContent = hex; }
+      if (annonce) annonce.textContent = `${hex} copié`;
+      setTimeout(() => { champ.textContent = hex; }, 1400);
+    }));
+
+    // Barre flottante : section courante, précédente, suivante
+    const parties = [...charte.querySelectorAll<HTMLElement>('[data-partie]')];
+    const courante = charte.querySelector<HTMLElement>('[data-courante]')!;
+    const [prec, suiv] = [...charte.querySelectorAll<HTMLButtonElement>('[data-pas]')];
+    let rang = 0;
+    const maj = () => {
+      courante.textContent = parties[rang].dataset.partie!;
+      prec.disabled = rang === 0;
+      suiv.disabled = rang === parties.length - 1;
+    };
+    const vues = new IntersectionObserver((entrees) => {
+      entrees.forEach((e) => { if (e.isIntersecting) { rang = parties.indexOf(e.target as HTMLElement); maj(); } });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    parties.forEach((p) => vues.observe(p));
+    [prec, suiv].forEach((b) => b.addEventListener('click', () => {
+      const n = Math.min(parties.length - 1, Math.max(0, rang + Number(b.dataset.pas)));
+      parties[n].scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'start' });
+    }));
+    maj();
+  }
+</script>

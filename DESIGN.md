@@ -216,3 +216,4 @@ Le mouvement accompagne, il n'est jamais le sujet du site (profil print et digit
 | Rayon 12px et ombres | `EsquareScene.astro` | Fenêtres du mockup 3D | code actuel |
 | Taille 1.1rem des flèches | `Feuilleteur.astro` | Caractère flèche agrandi, hors échelle | code actuel |
 | Focus en couleur de projet | `Feuilleteur.astro` (fond clair) | Conforme aujourd'hui (Aldren #1b3f7a, 9.87) ; à revoir si un projet clair l'utilise | mesure 2026-12-02 |
+| Cartes blanches rayon 10px, police Montserrat, rouge #e5484d des « à éviter » | `CharteAchylles.astro` | Contenu du projet (charte du logo Achylles), pas l'interface du site | 2026-12-18 |

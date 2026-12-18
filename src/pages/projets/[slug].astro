@@ -6,6 +6,7 @@ import Lecture from '../../components/Lecture.astro';
 import Feuilleteur from '../../components/Feuilleteur.astro';
 import Diaporama from '../../components/Diaporama.astro';
 import EsquareScene from '../../components/EsquareScene.astro';
+import CharteAchylles from '../../components/CharteAchylles.astro';
 import { projets, selection, type Projet } from '../../data/projets';
 
 export function getStaticPaths() {
@@ -78,6 +79,7 @@ const descriptionPage = projet.resume.length < 120 ? `${projet.resume} Projet de
 
     {projet.slug === 'deux-guerres-une-vie' && <Livre3D />}
     {projet.slug === 'e-square' && <EsquareScene />}
+    {projet.slug === 'achylles' && <CharteAchylles />}
 
     <section class="cadre galerie" aria-label="Visuels du projet">
       {galerie.map((img) => (
