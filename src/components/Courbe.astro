@@ -1,0 +1,250 @@
+---
+// Défilé courbe des projets de l'accueil, inspiré de la section « Work » d'Axion Studio :
+// les vignettes sont posées sur un anneau vu de face, chacune découpée en lamelles
+// verticales pour qu'elle épouse la courbe. On le fait tourner en glissant, avec les
+// flèches ou le clavier ; un clic sur la vignette de face ouvre le projet.
+// Sans JavaScript, ou avec « réduire les animations », rien ne glisse : l'anneau saute
+// d'un projet à l'autre et les liens restent dans la légende.
+import type { Projet } from '../data/projets';
+
+interface Props {
+  projets: Projet[];
+}
+const { projets } = Astro.props;
+const LAMELLES = 14;
+const couverture = (p: Projet) => {
+  const v = p.visuels[0];
+  return v.src.endsWith('.mp4') ? v.poster ?? '' : v.src;
+};
+const deux = (n: number) => String(n).padStart(2, '0');
+// L'anneau porte chaque projet deux fois (trois s'il y en a peu) : la courbe reste douce
+// et six ou sept vignettes restent visibles de face, comme une vitrine qui tourne sans fin.
+const copies = projets.length < 6 ? 3 : 2;
+const places = Array.from({ length: copies }, () => projets).flat();
+---
+<div class="courbe" data-courbe data-lamelles={LAMELLES}>
+  <div class="scene-courbe" aria-hidden="true">
+    <div class="anneau">
+      {places.map((p, i) => (
+        <div class="cc" data-i={i} data-src={couverture(p)} style={`--img: url('${couverture(p)}')`}>
+          {Array.from({ length: LAMELLES }, (_, k) => <span class="lamelle" style={`--k: ${k}`} />)}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="courbe-bas cadre">
+    <button type="button" class="fleche" data-pas="-1" aria-label="Projet précédent">←</button>
+    <div class="legende-courbe" aria-live="polite">
+      {projets.map((p, i) => (
+        <div class="leg" data-leg={i} hidden={i !== 0} style={`--c: ${p.couleur}`}>
+          <a class="leg-titre" href={`/projets/${p.slug}`}><span class="point" />{p.titre} <span class="leg-fl" aria-hidden="true">↗</span></a>
+          <p class="leg-cat"><span class="it">{p.categorie}</span>{p.livrable && <> · {p.livrable}</>}</p>
+        </div>
+      ))}
+      <p class="leg-compte"><span data-courant>01</span> / {deux(projets.length)}</p>
+    </div>
+    <button type="button" class="fleche" data-pas="1" aria-label="Projet suivant">→</button>
+  </div>
+  <p class="aide">Glisser ou utiliser les flèches · cliquer sur la vignette pour ouvrir le projet</p>
+</div>
+
+<style>
+  .courbe { position: relative; }
+  /* La scène déborde du cadre : elle prend toute la largeur de l'écran, comme une vitrine */
+  .scene-courbe {
+    position: relative; width: 100vw; margin-left: calc(50% - 50vw);
+    height: calc(var(--h, 340px) + 48px);
+    perspective: var(--persp, 2400px);
+    overflow: hidden; cursor: grab; touch-action: pan-y;
+    user-select: none; -webkit-user-select: none;
+  }
+  .scene-courbe.prise { cursor: grabbing; }
+  .anneau {
+    position: absolute; inset: 0; transform-style: preserve-3d;
+    transform: translateZ(calc(var(--r, 800px) * -1)) rotateY(var(--rot, 0rad));
+  }
+  .cc { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; }
+  .lamelle {
+    position: absolute; left: 0; top: 0;
+    width: calc(var(--lw) + 1.5px); height: var(--h);
+    margin: calc(var(--h) / -2) 0 0 calc(var(--lw) / -2);
+    background-color: var(--fond-2);
+    background-image: var(--img);
+    /* Comme object-fit: cover : l'image remplit la vignette sans être déformée */
+    background-size: var(--bw, var(--w)) var(--bh, var(--h));
+    background-position: calc(var(--bx, 0px) - var(--k) * var(--lw)) var(--by, 0px);
+    backface-visibility: hidden;
+    transform: rotateY(var(--a)) translateZ(var(--r));
+  }
+  .lamelle:first-child { border-radius: var(--rayon) 0 0 var(--rayon); }
+  .lamelle:last-child { border-radius: 0 var(--rayon) var(--rayon) 0; }
+
+  .courbe-bas {
+    display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 16px;
+    max-width: 680px; margin: clamp(12px, 2vw, 24px) auto 0;
+  }
+  .legende-courbe { text-align: center; min-height: 5.2em; }
+  .leg-titre {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-size: 0.9375rem; font-weight: 450; text-decoration: none;
+  }
+  .leg-titre .point { transform: translateY(-1px); }
+  .leg-fl { color: var(--gris); transition: transform 0.25s; }
+  .leg-titre:hover .leg-fl { transform: translate(2px, -2px); }
+  .leg-cat { margin: 4px auto 0; max-width: 52ch; font-size: 0.8125rem; line-height: 1.45; color: var(--gris); }
+  .leg-cat .it { font-size: 0.875rem; }
+  .leg-compte { margin: 10px 0 0; font-size: 0.75rem; color: var(--gris); font-variant-numeric: tabular-nums; }
+  .fleche {
+    width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--encre);
+    background: none; color: var(--encre); font: inherit; font-size: 1rem; cursor: pointer;
+    transition: background 0.25s, color 0.25s;
+  }
+  .fleche:hover { background: var(--encre); color: var(--fond); }
+  .aide { margin: 14px 0 0; text-align: center; font-size: 0.75rem; color: var(--gris); }
+
+  @media (hover: none) { .aide { display: none; } }
+  @media (max-width: 600px) {
+    .courbe-bas { grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+    .legende-courbe { grid-column: 1 / -1; grid-row: 1; }
+    .fleche:last-of-type { justify-self: end; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-courbe]').forEach((racine) => {
+    const scene = racine.querySelector<HTMLElement>('.scene-courbe')!;
+    const anneau = racine.querySelector<HTMLElement>('.anneau')!;
+    const cartes = [...racine.querySelectorAll<HTMLElement>('.cc')];
+    const legendes = [...racine.querySelectorAll<HTMLElement>('[data-leg]')];
+    const courant = racine.querySelector('[data-courant]')!;
+    const S = Number(racine.dataset.lamelles);
+    const n = cartes.length;
+    const nb = legendes.length;
+    const pasAngle = (Math.PI * 2) / n;
+    const etat = { rot: 0 };
+    let actif = 0;
+    let r = 800;
+
+    // Dimensions : la vignette garde le ratio 16:10 de l'accueil
+    const caler = () => {
+      const vw = window.innerWidth;
+      const w = vw < 760 ? Math.min(vw * 0.74, 420) : Math.min(Math.max(vw * 0.3, 320), 500);
+      const h = (w * 10) / 16;
+      const ecart = vw < 760 ? 14 : 28;
+      r = (n * (w + ecart)) / (Math.PI * 2);
+      const lw = w / S;
+      const pas = lw / r;
+      racine.style.setProperty('--w', `${w}px`);
+      racine.style.setProperty('--h', `${h}px`);
+      racine.style.setProperty('--lw', `${lw}px`);
+      racine.style.setProperty('--r', `${r}px`);
+      racine.style.setProperty('--persp', `${r * 2}px`);
+      cartes.forEach((c, i) => {
+        const ratio = Number(c.dataset.ratio);
+        if (ratio) {
+          const bw = Math.max(w, h * ratio), bh = Math.max(h, w / ratio);
+          c.style.setProperty('--bw', `${bw}px`);
+          c.style.setProperty('--bh', `${bh}px`);
+          c.style.setProperty('--bx', `${(w - bw) / 2}px`);
+          c.style.setProperty('--by', `${(h - bh) / 2}px`);
+        }
+        c.querySelectorAll<HTMLElement>('.lamelle').forEach((l, k) => {
+          l.style.setProperty('--a', `${i * pasAngle + (k - (S - 1) / 2) * pas}rad`);
+        });
+      });
+    };
+
+    const dessiner = () => anneau.style.setProperty('--rot', `${-etat.rot}rad`);
+
+    const indexDe = (rot: number) => ((Math.round(rot / pasAngle) % n) + n) % n;
+
+    const majLegende = () => {
+      const i = indexDe(etat.rot) % nb;
+      if (i === actif) return;
+      actif = i;
+      legendes.forEach((l, k) => (l.hidden = k !== i));
+      courant.textContent = String(i + 1).padStart(2, '0');
+    };
+
+    const aller = (cible: number) => {
+      gsap.to(etat, {
+        rot: cible,
+        duration: reduit ? 0 : 0.9,
+        ease: 'power3.out',
+        overwrite: true,
+        onUpdate: () => { dessiner(); majLegende(); },
+      });
+    };
+    const caseLaPlusProche = (rot: number) => Math.round(rot / pasAngle) * pasAngle;
+    const pas = (d: number) => aller(caseLaPlusProche(etat.rot) + d * pasAngle);
+
+    // Glisser : la surface suit le doigt, puis se cale sur la vignette la plus proche
+    let x0 = 0, rot0 = 0, dernierX = 0, dernierT = 0, vitesse = 0, bouge = false, prise = false;
+    scene.addEventListener('pointerdown', (e) => {
+      prise = true; bouge = false;
+      x0 = dernierX = e.clientX; dernierT = performance.now(); rot0 = etat.rot; vitesse = 0;
+      gsap.killTweensOf(etat);
+      scene.setPointerCapture(e.pointerId);
+      scene.classList.add('prise');
+    });
+    scene.addEventListener('pointermove', (e) => {
+      if (!prise) return;
+      const dx = e.clientX - x0;
+      if (Math.abs(dx) > 6) bouge = true;
+      const t = performance.now();
+      vitesse = (e.clientX - dernierX) / Math.max(t - dernierT, 1);
+      dernierX = e.clientX; dernierT = t;
+      etat.rot = rot0 - dx / r;
+      dessiner(); majLegende();
+    });
+    const lacher = (e: PointerEvent) => {
+      if (!prise) return;
+      prise = false;
+      scene.classList.remove('prise');
+      if (!bouge) {
+        // Simple clic : la vignette touchée vient de face, ou s'ouvre si elle y est déjà
+        scene.releasePointerCapture(e.pointerId);
+        const sous = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>('.cc');
+        if (!sous) return;
+        const i = Number(sous.dataset.i);
+        const face = indexDe(etat.rot);
+        if (i === face) {
+          legendes[i % nb].querySelector('a')?.click();
+        } else {
+          let d = i - face;
+          if (d > n / 2) d -= n;
+          if (d < -n / 2) d += n;
+          pas(d);
+        }
+        return;
+      }
+      const elan = reduit ? 0 : (-vitesse * 220) / r;
+      aller(caseLaPlusProche(etat.rot + elan));
+    };
+    scene.addEventListener('pointerup', lacher);
+    scene.addEventListener('pointercancel', lacher);
+
+    racine.querySelectorAll<HTMLButtonElement>('[data-pas]').forEach((b) =>
+      b.addEventListener('click', () => pas(Number(b.dataset.pas))),
+    );
+    racine.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { pas(1); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { pas(-1); e.preventDefault(); }
+    });
+
+    // Proportions réelles des couvertures, pour les recadrer sans les déformer
+    cartes.forEach((c) => {
+      const img = new Image();
+      img.onload = () => { c.dataset.ratio = String(img.naturalWidth / img.naturalHeight); caler(); };
+      img.src = c.dataset.src!;
+    });
+    caler();
+    dessiner();
+    window.addEventListener('resize', () => { caler(); dessiner(); });
+  });
+</script>

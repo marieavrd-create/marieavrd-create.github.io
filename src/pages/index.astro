@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Ellipse from '../components/Ellipse.astro';
 import CarteVisuel from '../components/CarteVisuel.astro';
+import Courbe from '../components/Courbe.astro';
 import { selection as projets, filtres } from '../data/projets';
 
 const presents = filtres.filter((f) => projets.some((p) => p.filtres.includes(f.id)));
@@ -28,10 +29,20 @@ const presents = filtres.filter((f) => projets.some((p) => p.filtres.includes(f.
           <button type="button" class="pastille" data-filtre={f.id} aria-pressed="false">{f.label}</button>
         ))}
       </div>
-      <span class="compte" aria-live="polite"><span data-compte>{projets.length}</span> projets</span>
+      <div class="droite-filtres">
+        <div class="vues" role="group" aria-label="Affichage des projets">
+          <button type="button" class="pastille pleine" data-vue="defile" aria-pressed="true">Défilé</button>
+          <button type="button" class="pastille" data-vue="grille" aria-pressed="false">Grille</button>
+        </div>
+        <span class="compte" aria-live="polite"><span data-compte>{projets.length}</span> projets</span>
+      </div>
     </div>
 
-    <ul class="grille-projets">
+    <div class="vue-defile" data-vue-bloc="defile">
+      <Courbe projets={projets} />
+    </div>
+
+    <ul class="grille-projets" data-vue-bloc="grille" hidden>
       {projets.map((p, i) => (
         <li class="carte" data-filtres={p.filtres.join(' ')} style={`--c: ${p.couleur}`}>
           <a href={`/projets/${p.slug}`}>
@@ -73,6 +84,12 @@ const presents = filtres.filter((f) => projets.some((p) => p.filtres.includes(f.
   .filtres button { cursor: pointer; min-height: 32px; font-family: inherit; transition: background 0.2s, color 0.2s; }
   .filtres button:hover { background: var(--fond-2); }
   .filtres button[aria-pressed='true'] { background: var(--encre); color: var(--fond); }
+  .droite-filtres { display: flex; align-items: center; gap: 16px; }
+  .vues { display: flex; gap: 6px; }
+  .vues button { cursor: pointer; min-height: 32px; font-family: inherit; transition: background 0.2s, color 0.2s; }
+  .vues button:hover { background: var(--fond-2); }
+  .vues button[aria-pressed='true'] { background: var(--encre); color: var(--fond); }
+  .grille-projets[hidden], .vue-defile[hidden] { display: none; }
   .compte { font-size: 0.75rem; color: var(--gris); white-space: nowrap; }
 
   .grille-projets {
@@ -100,6 +117,8 @@ const presents = filtres.filter((f) => projets.some((p) => p.filtres.includes(f.
     }
     .filtres::-webkit-scrollbar { display: none; }
     .filtres button { min-height: 44px; flex-shrink: 0; }
+    .droite-filtres { justify-content: space-between; }
+    .vues button { min-height: 44px; }
     .grille-projets { grid-template-columns: 1fr; }
   }
 </style>
@@ -108,9 +127,29 @@ const presents = filtres.filter((f) => projets.some((p) => p.filtres.includes(f.
   const boutons = document.querySelectorAll<HTMLButtonElement>('[data-filtre]');
   const cartes = document.querySelectorAll<HTMLElement>('.carte');
   const compte = document.querySelector('[data-compte]');
+  // Deux affichages : le défilé courbe (tous les projets) et la grille (filtrable)
+  const vues = document.querySelectorAll<HTMLButtonElement>('[data-vue]');
+  const blocs = document.querySelectorAll<HTMLElement>('[data-vue-bloc]');
+  const montrer = (v: string) => {
+    vues.forEach((x) => {
+      const on = x.dataset.vue === v;
+      x.setAttribute('aria-pressed', String(on));
+      x.classList.toggle('pleine', on);
+    });
+    blocs.forEach((b) => (b.hidden = b.dataset.vueBloc !== v));
+    if (v === 'grille') window.dispatchEvent(new Event('resize'));
+  };
+  vues.forEach((x) =>
+    x.addEventListener('click', () => {
+      if (x.dataset.vue === 'defile') boutons[0]?.click();
+      montrer(x.dataset.vue!);
+    }),
+  );
+
   boutons.forEach((b) =>
     b.addEventListener('click', () => {
       const f = b.dataset.filtre!;
+      if (f !== 'tout') montrer('grille');
       boutons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       let n = 0;
       cartes.forEach((c) => {
