@@ -22,7 +22,7 @@ const fonds = [
   { id: 'jaune', nom: 'Jaune' },
 ];
 
-const sections = ['Construction', 'Versions', 'Essai', 'Zone de protection', 'Taille minimum', 'Couleurs', 'À éviter'];
+const sections = ['Construction', 'Motion', 'Versions', 'Essai', 'Zone de protection', 'Taille minimum', 'Couleurs', 'À éviter'];
 const ancre = (s: string) => 'charte-' + s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]+/g, '-');
 ---
 <section class="cadre charte" aria-labelledby="charte-titre" data-charte>
@@ -100,8 +100,40 @@ const ancre = (s: string) => 'charte-' + s.toLowerCase().normalize('NFD').replac
       </div>
     </article>
 
-    <!-- 02 Versions -->
+    <!-- 02 Motion -->
     <article class="partie" id={ancre(sections[1])} data-partie={sections[1]}>
+      <header class="partie-tete">
+        <h3>Motion</h3>
+        <p>Le A se dresse, la clé entre et tourne dans la serrure, puis le nom se pose.</p>
+      </header>
+      <div class="carte carte-motion" data-motion>
+        <div class="motion-scene" aria-hidden="true">
+          <svg class="motion-logo" viewBox="0 0 244 216" overflow="visible">
+            <defs><clipPath id="ach-motion-coupe"><rect data-m-coupe x="-10" y="0" width="260" height="216" /></clipPath></defs>
+            <g clip-path="url(#ach-motion-coupe)">
+              <path data-m-relief d="M136 12 L226 208 H180 L136 112 L92 208 H46 Z" fill="#00449A" />
+              <path data-m-a d="M136 12 L226 208 H180 L136 112 L92 208 H46 Z" fill="#00B0F8" />
+            </g>
+            <g data-m-cle fill="#F8D000">
+              <path fill-rule="evenodd" d="M12 152a22 22 0 1 0 44 0a22 22 0 1 0 -44 0Z M21.5 152a12.5 12.5 0 1 0 25 0a12.5 12.5 0 1 0 -25 0Z" />
+              <rect x="54" y="146" width="98" height="12" />
+              <rect x="58" y="140" width="7" height="24" rx="2" />
+              <g data-m-dents>
+                <rect x="122" y="156" width="10" height="22" />
+                <rect x="136" y="156" width="10" height="16" />
+              </g>
+            </g>
+          </svg>
+          <p class="motion-mot">{'ACHYLLES'.split('').map((l) => <span data-m-lettre>{l}</span>)}</p>
+          <p class="motion-signature" data-m-signature>Le copilote de votre projet d'achat immobilier</p>
+        </div>
+        <button type="button" class="rejouer sombre" data-m-pause aria-pressed="false">Pause</button>
+        <p class="sr">Animation du logo Achylles : le A apparaît, la clé entre dans le A et tourne, puis le nom Achylles et sa signature apparaissent.</p>
+      </div>
+    </article>
+
+    <!-- 03 Versions -->
+    <article class="partie" id={ancre(sections[2])} data-partie={sections[2]}>
       <header class="partie-tete">
         <h3>Versions</h3>
         <p>La clé est la version principale. L'immeuble, seconde piste, reprend le A en négatif dans une tour.</p>
@@ -145,7 +177,7 @@ const ancre = (s: string) => 'charte-' + s.toLowerCase().normalize('NFD').replac
     </article>
 
     <!-- 03 Essai -->
-    <article class="partie" id={ancre(sections[2])} data-partie={sections[2]}>
+    <article class="partie" id={ancre(sections[3])} data-partie={sections[3]}>
       <header class="partie-tete">
         <h3>Essai</h3>
         <p>Choisissez un fond : le logo prend la version prévue pour lui.</p>
@@ -169,7 +201,7 @@ const ancre = (s: string) => 'charte-' + s.toLowerCase().normalize('NFD').replac
     </article>
 
     <!-- 04 Zone de protection -->
-    <article class="partie" id={ancre(sections[3])} data-partie={sections[3]}>
+    <article class="partie" id={ancre(sections[4])} data-partie={sections[4]}>
       <header class="partie-tete">
         <h3>Zone de protection</h3>
         <p>Autour du logo, un espace libre égal à x, le diamètre de l'anneau de la clé. Rien n'y entre.</p>
@@ -186,7 +218,7 @@ const ancre = (s: string) => 'charte-' + s.toLowerCase().normalize('NFD').replac
     </article>
 
     <!-- 05 Taille minimum -->
-    <article class="partie" id={ancre(sections[4])} data-partie={sections[4]}>
+    <article class="partie" id={ancre(sections[5])} data-partie={sections[5]}>
       <header class="partie-tete">
         <h3>Taille minimum</h3>
         <p>En dessous, la clé ne se lit plus : on passe au symbole seul, puis à la version une couleur.</p>
@@ -208,7 +240,7 @@ const ancre = (s: string) => 'charte-' + s.toLowerCase().normalize('NFD').replac
     </article>
 
     <!-- 06 Couleurs -->
-    <article class="partie" id={ancre(sections[5])} data-partie={sections[5]}>
+    <article class="partie" id={ancre(sections[6])} data-partie={sections[6]}>
       <header class="partie-tete">
         <h3>Couleurs</h3>
         <p>Le bleu de la confiance, le jaune de la clé remise. Cliquez sur une couleur pour copier son code.</p>
@@ -229,7 +261,7 @@ const ancre = (s: string) => 'charte-' + s.toLowerCase().normalize('NFD').replac
     </article>
 
     <!-- 07 À éviter -->
-    <article class="partie" id={ancre(sections[6])} data-partie={sections[6]}>
+    <article class="partie" id={ancre(sections[7])} data-partie={sections[7]}>
       <header class="partie-tete">
         <h3>À éviter</h3>
         <p>Le logo ne se déforme pas, ne pivote pas et ne change pas de couleurs.</p>
@@ -325,7 +357,18 @@ const ancre = (s: string) => 'charte-' + s.toLowerCase().normalize('NFD').replac
   }
   .rejouer:hover { background: var(--encre); color: var(--fond); }
 
-  /* 02 Versions */
+  /* 02 Motion */
+  .carte-motion { overflow: hidden; background: #2A2C2B; }
+  .motion-scene { display: grid; justify-items: center; align-content: center; gap: 14px; min-height: clamp(300px, 36vw, 460px); padding: 40px 20px 64px; }
+  .motion-logo { width: clamp(130px, 17vw, 210px); height: auto; overflow: visible; }
+  .motion-mot { margin: 6px 0 0; font-family: 'Montserrat', var(--sans); font-weight: 500; letter-spacing: 0.06em; line-height: 1; font-size: clamp(1.75rem, 4.2vw, 3.5rem); color: #fff; white-space: nowrap; }
+  .motion-mot span { display: inline-block; }
+  .motion-signature { margin: 0; font-family: 'Montserrat', var(--sans); font-weight: 700; font-size: clamp(0.6875rem, 1.1vw, 0.875rem); color: #F8D000; text-align: center; }
+  .rejouer.sombre { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.3); }
+  .rejouer.sombre:hover { background: #fff; color: #2A2C2B; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* 03 Versions */
   .carte-versions { min-height: clamp(280px, 34vw, 440px); display: grid; }
   .onglets { position: absolute; top: 12px; left: 12px; z-index: 1; display: flex; flex-wrap: wrap; gap: 2px; padding: 3px; background: var(--fond-2); border-radius: 999px; }
   .onglets button {
@@ -455,6 +498,7 @@ const ancre = (s: string) => 'charte-' + s.toLowerCase().normalize('NFD').replac
     .trace *, .scene-essai, .scene-essai *, .nuance-pave { transition: none !important; }
     .vue-logo.entre .bloc-marque { animation: none; }
     .rejouer { display: none; }
+    .carte-motion .rejouer { display: none; }
   }
 </style>
 
@@ -477,7 +521,50 @@ const ancre = (s: string) => 'charte-' + s.toLowerCase().normalize('NFD').replac
       });
     }
 
-    // 02 · Onglets des versions (flèches gauche / droite au clavier)
+
+    // 02 · Motion du logo (GSAP), joué quand la carte est à l'écran, en boucle, avec pause
+    const motion = charte.querySelector<HTMLElement>('[data-motion]');
+    if (motion && !calme) {
+      import('gsap').then(({ gsap }) => {
+        const q = (s: string) => motion.querySelectorAll(s);
+        const tl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 0.4, defaults: { ease: 'power3.out' } });
+        tl.set(q('[data-m-coupe]'), { attr: { y: 216, height: 0 } })
+          .set(q('[data-m-relief]'), { x: 0 })
+          .set(q('[data-m-cle]'), { x: -150, opacity: 0 })
+          .set(q('[data-m-dents]'), { scaleY: 1, transformOrigin: '50% 0%' })
+          .set(q('[data-m-lettre]'), { yPercent: 60, opacity: 0 })
+          .set(q('[data-m-signature]'), { y: 8, opacity: 0 })
+          // le A se dresse depuis sa base, puis son relief glisse
+          .to(q('[data-m-coupe]'), { attr: { y: 0, height: 216 }, duration: 0.9, ease: 'power3.inOut' }, 0.2)
+          .to(q('[data-m-relief]'), { x: 6, duration: 0.5 }, 0.95)
+          // la clé entre par la gauche, ralentit dans le A
+          .to(q('[data-m-cle]'), { x: 0, opacity: 1, duration: 1.05, ease: 'expo.out' }, 1.1)
+          // un tour de clé : les dents passent de l'autre côté de la tige et reviennent
+          .to(q('[data-m-dents]'), { scaleY: -1, duration: 0.32, ease: 'power2.inOut' }, 2.15)
+          .to(q('[data-m-dents]'), { scaleY: 1, duration: 0.32, ease: 'power2.inOut' }, 2.5)
+          // le déclic : le A répond d'un léger rebond
+          .to(q('[data-m-a], [data-m-relief]'), { scale: 1.035, transformOrigin: '50% 100%', duration: 0.14, ease: 'power2.out', yoyo: true, repeat: 1 }, 2.82)
+          .to(q('[data-m-lettre]'), { yPercent: 0, opacity: 1, duration: 0.7, stagger: 0.045 }, 2.95)
+          .to(q('[data-m-signature]'), { y: 0, opacity: 1, duration: 0.7 }, 3.45)
+          // pause sur le logo complet, puis sortie
+          .to(motion.querySelector('.motion-scene'), { opacity: 0, duration: 0.5, ease: 'power2.in' }, 6.4)
+          .set(motion.querySelector('.motion-scene'), { opacity: 1 }, 6.95);
+        (window as any).__achMotion = tl;
+        const pause = motion.querySelector<HTMLButtonElement>('[data-m-pause]')!;
+        let enPause = false;
+        new IntersectionObserver((e) => {
+          if (e[0].isIntersecting && !enPause) tl.play(); else tl.pause();
+        }, { threshold: 0.35 }).observe(motion);
+        pause.addEventListener('click', () => {
+          enPause = !enPause;
+          enPause ? tl.pause() : tl.play();
+          pause.textContent = enPause ? 'Lecture' : 'Pause';
+          pause.setAttribute('aria-pressed', String(enPause));
+        });
+      });
+    }
+
+    // 03 · Onglets des versions (flèches gauche / droite au clavier)
     const onglets = [...charte.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
     const choisir = (o: HTMLButtonElement) => {
       onglets.forEach((b) => {
