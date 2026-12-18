@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Ellipse from '../components/Ellipse.astro';
+import Roue from '../components/Roue.astro';
 
 const parcours = [
   { annee: '2025', titre: 'E-square', detail: 'Graphiste freelance · site vitrine conçu et réalisé sous Framer' },
@@ -10,6 +11,7 @@ const parcours = [
   { annee: '2020-2022', titre: 'Bachelor Webdesign', detail: 'École Multimédia, Paris' },
   { annee: '2020', titre: 'Espace Bremontier', detail: 'Chargée de communication digitale en stage · réseaux sociaux et contenus' },
 ];
+const etapes = ['Brief', 'Recherches', 'Maquette', 'Exécution', 'BAT', 'Impression'];
 const outils = ['InDesign', 'Illustrator', 'Photoshop', 'Figma', 'Framer'];
 const savoirFaire = [
   'Mise en page print & numérique',
@@ -64,6 +66,20 @@ const savoirFaire = [
         <p class="petit">Français · Anglais B2</p>
       </div>
     </div>
+
+    <section class="methode" aria-labelledby="titre-methode">
+      <div class="methode-texte" data-apparait>
+        <h2 class="surtitre" id="titre-methode">Méthode</h2>
+        <p class="methode-titre">Du brief au fichier <span class="it">imprimé</span></p>
+        <p class="methode-p">
+          Chaque projet suit la même chaîne, des premières recherches jusqu’au BAT et au suivi de fabrication.
+          Rien ne part chez l’imprimeur sans avoir été contrôlé.
+        </p>
+      </div>
+      <div class="methode-carte" data-apparait>
+        <Roue mots={etapes} label="Les étapes d’un projet" />
+      </div>
+    </section>
   </section>
 </Base>
 
@@ -85,7 +101,17 @@ const savoirFaire = [
   .annee { color: var(--gris); font-variant-numeric: tabular-nums; }
   .pastilles { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
   .petit { margin: 0; font-size: 0.875rem; }
+  .methode {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(32px, 6vw, 96px); align-items: center;
+    margin-top: clamp(64px, 9vw, 128px); padding-top: 12px; border-top: 1px solid var(--encre);
+  }
+  .methode .surtitre { margin: 0 0 14px; }
+  .methode-titre { margin: 0; font-size: clamp(2rem, 4.6vw, 4rem); font-weight: 250; line-height: 1; letter-spacing: -0.035em; }
+  .methode-titre .it { letter-spacing: -0.01em; }
+  .methode-p { margin: 24px 0 0; max-width: 40ch; font-size: clamp(1rem, 1.3vw, 1.1875rem); line-height: 1.5; font-weight: 350; }
+  .methode-carte { background: var(--fond-2); border-radius: var(--rayon); padding: clamp(12px, 2vw, 24px); }
   @media (max-width: 760px) {
+    .methode { grid-template-columns: 1fr; }
     .corps { grid-template-columns: 1fr; }
     .frise li { grid-template-columns: 1fr; gap: 2px; }
   }

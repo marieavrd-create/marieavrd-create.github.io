@@ -1,0 +1,130 @@
+---
+// Roue de mots qui tourne toute seule, inspirée de la carte « We build and ship »
+// d'Axion Studio : les étapes défilent de bas en haut sur un tambour incliné,
+// l'étape en cours s'affiche dans une pastille au centre.
+// Avec « réduire les animations », la roue reste sur la première étape et la liste
+// complète reste lisible par les lecteurs d'écran.
+interface Props {
+  mots: string[];
+  /** Intitulé lu par les lecteurs d'écran */
+  label: string;
+}
+const { mots, label } = Astro.props;
+---
+<div class="roue" data-roue>
+  <ol class="sr-only" aria-label={label}>
+    {mots.map((m) => <li>{m}</li>)}
+  </ol>
+  <div class="tambour" aria-hidden="true">
+    {mots.map((m, i) => <span class="mot" data-i={i}>{m}</span>)}
+  </div>
+  <div class="capsule" aria-hidden="true">
+    <span class="num" data-num>01</span>
+    <span class="fenetre">
+      {mots.map((m, i) => <span class="mot-c" data-i={i}>{m}</span>)}
+    </span>
+  </div>
+</div>
+
+<style>
+  .roue {
+    position: relative; height: 260px;
+    display: grid; place-items: center;
+    perspective: 700px;
+  }
+  .tambour { position: absolute; inset: 0; transform-style: preserve-3d; }
+  .mot {
+    position: absolute; left: 50%; top: 50%;
+    font-size: 0.9375rem; font-weight: 400; color: var(--gris); white-space: nowrap;
+    transform: translate(-50%, -50%) translateY(var(--y, 0px)) rotateX(var(--rx, 0deg)) rotate(var(--rz, 0deg));
+    opacity: var(--o, 0);
+    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .mot[data-pos='-2'] { --y: -104px; --rx: 68deg; --rz: -10deg; --o: 0.35; }
+  .mot[data-pos='-1'] { --y: -58px; --rx: 34deg; --rz: -5deg; --o: 0.8; }
+  .mot[data-pos='0'] { --o: 0; }
+  .mot[data-pos='1'] { --y: 58px; --rx: -34deg; --rz: 5deg; --o: 0.8; }
+  .mot[data-pos='2'] { --y: 104px; --rx: -68deg; --rz: 10deg; --o: 0.35; }
+  .mot[data-pos='-3'] { --y: -130px; --rx: 90deg; --rz: -14deg; }
+  .mot[data-pos='3'] { --y: 130px; --rx: -90deg; --rz: 14deg; }
+  .sans-transition { transition: none !important; }
+
+  .capsule {
+    position: relative; z-index: 1;
+    display: inline-flex; align-items: center; gap: 12px;
+    min-width: 13.5rem; padding: 12px 22px 12px 14px;
+    background: var(--fond); border: 1px solid var(--encre); border-radius: 999px;
+  }
+  .num {
+    display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+    background: var(--encre); color: var(--fond);
+    font-size: 0.6875rem; font-variant-numeric: tabular-nums;
+  }
+  .fenetre { position: relative; display: block; flex: 1; height: 1.5em; overflow: hidden; }
+  .mot-c {
+    position: absolute; inset: 0; font-size: 1rem; font-weight: 450; line-height: 1.5;
+    transform: translateY(110%); opacity: 0;
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.5s;
+  }
+  .mot-c.actif { transform: none; opacity: 1; }
+  .mot-c.parti { transform: translateY(-110%); opacity: 0; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+
+<script>
+  const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-roue]').forEach((roue) => {
+    const mots = [...roue.querySelectorAll<HTMLElement>('.mot')];
+    const capsule = [...roue.querySelectorAll<HTMLElement>('.mot-c')];
+    const num = roue.querySelector('[data-num]')!;
+    const n = mots.length;
+    let actif = 0;
+
+    // Décalage de chaque mot par rapport à l'étape en cours : -2 au-dessus … +3 en dessous
+    const decalage = (i: number) => {
+      const k = (((i - actif) % n) + n) % n;
+      return k <= Math.floor(n / 2) ? k : k - n;
+    };
+
+    const placer = (premiere = false) => {
+      mots.forEach((m, i) => {
+        const avant = Number(m.dataset.pos ?? 0);
+        const apres = decalage(i);
+        // Le mot qui repasse du haut vers le bas le fait sans traverser la roue
+        if (premiere || apres > avant + 1) {
+          m.classList.add('sans-transition');
+          m.dataset.pos = String(apres);
+          void m.offsetWidth;
+          m.classList.remove('sans-transition');
+        } else {
+          m.dataset.pos = String(apres);
+        }
+      });
+      capsule.forEach((c, i) => {
+        const etait = c.classList.contains('actif');
+        c.classList.toggle('actif', i === actif);
+        c.classList.toggle('parti', etait && i !== actif);
+        if (!etait && i !== actif) {
+          c.classList.add('sans-transition');
+          c.classList.remove('parti');
+          void c.offsetWidth;
+          c.classList.remove('sans-transition');
+        }
+      });
+      num.textContent = String(actif + 1).padStart(2, '0');
+    };
+
+    placer(true);
+    if (reduit) return;
+
+    let minuteur = 0;
+    const tourner = () => { actif = (actif + 1) % n; placer(); };
+    // Ne tourne que lorsqu'elle est à l'écran
+    new IntersectionObserver(([e]) => {
+      window.clearInterval(minuteur);
+      if (e.isIntersecting) minuteur = window.setInterval(tourner, 1800);
+    }).observe(roue);
+  });
+</script>
