@@ -12,6 +12,8 @@ interface Props {
 const { mots, label } = Astro.props;
 ---
 <div class="roue" data-roue>
+  <span class="halo h1" aria-hidden="true"></span>
+  <span class="halo h2" aria-hidden="true"></span>
   <ol class="sr-only" aria-label={label}>
     {mots.map((m) => <li>{m}</li>)}
   </ol>
@@ -28,7 +30,7 @@ const { mots, label } = Astro.props;
 
 <style>
   .roue {
-    position: relative; height: 260px;
+    position: relative; height: 260px; overflow: hidden; border-radius: inherit;
     display: grid; place-items: center;
     perspective: 700px;
   }
@@ -49,17 +51,31 @@ const { mots, label } = Astro.props;
   .mot[data-pos='3'] { --y: 130px; --rx: -90deg; --rz: 14deg; }
   .sans-transition { transition: none !important; }
 
+  /* Halos de couleur flous derrière le verre : c'est eux que la pastille dépolit */
+  .halo { position: absolute; border-radius: 50%; filter: blur(38px); opacity: 0.75; pointer-events: none; }
+  .h1 { width: 46%; aspect-ratio: 1; left: 18%; top: 22%; background: #b8a6ff; animation: derive 9s ease-in-out infinite alternate; }
+  .h2 { width: 38%; aspect-ratio: 1; right: 16%; top: 30%; background: #ffc3e6; animation: derive 11s ease-in-out infinite alternate-reverse; }
+  @keyframes derive { to { transform: translate(14%, -10%) scale(1.12); } }
+
+  /* Verre dépoli : blanc translucide, flou de l'arrière-plan, reflet sur le bord haut */
   .capsule {
     position: relative; z-index: 1;
     display: inline-flex; align-items: center; gap: 12px;
-    min-width: 13.5rem; padding: 12px 22px 12px 14px;
-    background: var(--fond); border: 1px solid var(--encre); border-radius: 999px;
+    min-width: 13.5rem; padding: 12px 22px 12px 12px;
+    background: rgba(255, 255, 255, 0.42);
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+    backdrop-filter: blur(16px) saturate(170%);
+    border: 1px solid rgba(255, 255, 255, 0.85); border-radius: 999px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -8px 18px rgba(255, 255, 255, 0.25),
+      0 10px 30px rgba(90, 70, 160, 0.14);
   }
   .num {
-    display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
-    background: var(--encre); color: var(--fond);
-    font-size: 0.6875rem; font-variant-numeric: tabular-nums;
+    display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(255, 255, 255, 0.9);
+    color: #5b45c9; font-size: 0.6875rem; font-weight: 500; font-variant-numeric: tabular-nums;
+    box-shadow: inset 0 1px 0 #fff;
   }
+  @media (prefers-reduced-motion: reduce) { .halo { animation: none; } }
   .fenetre { position: relative; display: block; flex: 1; height: 1.5em; overflow: hidden; }
   .mot-c {
     position: absolute; inset: 0; font-size: 1rem; font-weight: 450; line-height: 1.5;
