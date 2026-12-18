@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-12-18T17:38:05.193Z",
+        "reason": "Police du logotype Achylles (contenu du projet), pas de l'interface"
+      }
+    ]
+  }
+}
