@@ -49,6 +49,10 @@ export type Projet = {
   feuilleter?: { dossier: string; pages: string[]; texte?: string; pdf?: string };
   /** Planche des déclinaisons en fin de page : grille de cases légendées « nom • variante » */
   planche?: { titre: string; items: { src: string; alt: string; nom: string; variante: string }[] };
+  /** Liens vers le projet en ligne, affichés dans le bandeau (site, maquette Figma…) */
+  liens?: { label: string; url: string }[];
+  /** Comparateur avant / après à poignée, après la galerie (deux images de même format) */
+  avantApres?: { avant: { src: string; alt: string }; apres: { src: string; alt: string }; texte?: string; etiquettes?: [string, string]; portrait?: boolean };
   /** Retiré de l'accueil (8 projets maximum) : la page reste en ligne à son adresse */
   retire?: boolean;
 };
@@ -114,6 +118,7 @@ export const projets: Projet[] = [
       'Conception des sections : accueil, impact, « Pourquoi E-square », réseau de bornes',
       'Réalisation et mise en ligne du site sous Framer',
     ],
+    liens: [{ label: 'Voir le site', url: 'https://www.e-square.co/' }],
     survol: { type: 'video', images: ['/projets/e-square/e-page.webp'], video: '/projets/e-square/survol.mp4' },
     visuels: [
       v('e-square', 'e-cover', 'Page d’accueil du site E-square sur ordinateur', 'large'),
@@ -235,6 +240,13 @@ export const projets: Projet[] = [
       'Affiche du festival',
       'Déclinaisons textile et objets',
     ],
+    avantApres: {
+      avant: { src: '/projets/we-love-green/officielle-2021.webp', alt: 'Affiche officielle We Love Green 2021 : île végétale dans le ciel, logotype vert et programmation' },
+      apres: { src: '/projets/we-love-green/01-comparaison.webp', alt: 'Ma proposition : logotype en relief sur un disque vinyle, fond jaune, programmation et partenaires' },
+      etiquettes: ['Affiche officielle', 'Ma proposition'],
+      texte: 'L’affiche officielle de l’édition 2021 face à ma proposition : même festival, même programmation, une identité inspirée des années 1970.',
+      portrait: true,
+    },
     survol: { type: 'eventail', images: ['/projets/we-love-green/01.webp', '/projets/we-love-green/02.webp', '/projets/we-love-green/06.webp'] },
     visuels: [
       v('we-love-green', 'merch', 'Affiche violette et merchandising We Love Green', 'large'),

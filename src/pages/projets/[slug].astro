@@ -6,6 +6,7 @@ import Lecture from '../../components/Lecture.astro';
 import Feuilleteur from '../../components/Feuilleteur.astro';
 import Diaporama from '../../components/Diaporama.astro';
 import EsquareScene from '../../components/EsquareScene.astro';
+import AvantApres from '../../components/AvantApres.astro';
 import { projets, selection, type Projet } from '../../data/projets';
 
 export function getStaticPaths() {
@@ -51,6 +52,16 @@ const descriptionPage = projet.resume.length < 120 ? `${projet.resume} Projet de
         {bandeau.map(([k, v]) => (
           <div><dt class="surtitre">{k}</dt><dd>{v}</dd></div>
         ))}
+        {projet.liens && (
+          <div class="en-ligne">
+            <dt class="surtitre">En ligne</dt>
+            <dd>
+              {projet.liens.map((l) => (
+                <a class="bouton" href={l.url} target="_blank" rel="noopener noreferrer">{l.label} <span class="fleche" aria-hidden="true">↗</span><span class="sr-only"> (nouvel onglet)</span></a>
+              ))}
+            </dd>
+          </div>
+        )}
       </dl>
     </header>
 
@@ -104,6 +115,7 @@ const descriptionPage = projet.resume.length < 120 ? `${projet.resume} Projet de
       </section>
     )}
 
+    {projet.avantApres && <AvantApres {...projet.avantApres} couleur={projet.couleur} />}
     {projet.presentation && <Diaporama {...projet.presentation} couleur={projet.couleur} />}
     {projet.lecture && <Lecture {...projet.lecture} couleur={projet.couleur} />}
     {projet.feuilleter && <Feuilleteur {...projet.feuilleter} couleur={projet.couleur} />}
@@ -137,6 +149,10 @@ const descriptionPage = projet.resume.length < 120 ? `${projet.resume} Projet de
   .bandeau { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
   .bandeau dt { margin-bottom: 6px; }
   .bandeau dd { margin: 0; font-size: 0.8125rem; line-height: 1.45; }
+  .en-ligne dd { display: flex; flex-wrap: wrap; gap: 8px; margin-top: -2px; }
+  .en-ligne .bouton { gap: 10px; min-height: 40px; padding: 6px 16px; }
+  .en-ligne .fleche { transition: translate 0.25s; }
+  .en-ligne .bouton:hover .fleche { translate: 2px -2px; }
 
   .couverture { margin: clamp(28px, 4vw, 48px) auto 0; }
   .couverture img { width: 100%; border-radius: var(--rayon); background: var(--fond-2); }
