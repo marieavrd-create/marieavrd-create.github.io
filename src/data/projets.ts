@@ -449,7 +449,7 @@ export const projets: Projet[] = [
       'Visuel publicitaire « 22H30 et toujours à tourner en rond »',
       'Mises en situation : impression en relief et broderie',
     ],
-    survol: { type: 'diapo', images: ['/projets/achylles/a-cartes.webp', '/projets/achylles/a-brode-cle.webp', '/projets/achylles/a-ecrans.webp'] },
+    survol: { type: 'video', video: '/projets/achylles/survol.mp4' },
     visuels: [
       v('achylles', 'a-affiche', 'Visuel publicitaire Achylles : 22H30 et toujours à tourner en rond autour de votre nouvel appart', 'large'),
       v('achylles', 'a-relief-cle', 'Logo Achylles, piste clé, imprimé en relief', 'moitie'),
