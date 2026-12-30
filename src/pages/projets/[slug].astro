@@ -23,7 +23,7 @@ const rang = selection.indexOf(projet);
 const suivant = rang === -1 ? selection[0] : selection[(rang + 1) % selection.length];
 const ouverture = projet.visuels.slice(0, projet.couvertureDouble ? 2 : 1);
 const galerie = projet.visuels.slice(ouverture.length);
-const couverture = ouverture[0];
+const couverture = ouverture[0]; // absente sur une page en texte seul
 // Un titre long n'entoure qu'un mot (champ `mot`), comme sur l'accueil
 const [avantMot, apresMot] = projet.mot && projet.titre.includes(projet.mot) ? projet.titre.split(projet.mot) : [null, null];
 const num = String((rang === -1 ? index : rang) + 1).padStart(2, '0');
@@ -38,7 +38,7 @@ const bandeau = [
 const titrePage = `${projet.titre}, ${projet.categorie.charAt(0).toLowerCase()}${projet.categorie.slice(1)}`;
 const descriptionPage = projet.resume.length < 120 ? `${projet.resume} Projet de Marie-Ange Viard, graphiste print et digital.` : projet.resume;
 ---
-<Base titre={titrePage} description={descriptionPage} image={couverture.src} accent={projet.couleur} type="article">
+<Base titre={titrePage} description={descriptionPage} image={couverture?.src} accent={projet.couleur} type="article">
   <article style={`--c: ${projet.couleur}`}>
     <header class="cadre tete">
       <a class="retour" href="/#projets">← Tous les projets</a>
@@ -66,9 +66,9 @@ const descriptionPage = projet.resume.length < 120 ? `${projet.resume} Projet de
       </dl>
     </header>
 
-    <figure class:list={['cadre couverture', ouverture.length > 1 && 'couverture-double']} data-apparait data-delai="0.2">
-      {ouverture.map((img) => <img src={img.src} alt={img.alt} fetchpriority="high" />)}
-    </figure>
+    {ouverture.length > 0 && <figure class:list={['cadre couverture', ouverture.length > 1 && 'couverture-double']} data-apparait data-delai="0.2">
+      {ouverture.map((img) => <img src={img.src} alt={img.alt} fetchpriority="high" data-adapte />)}
+    </figure>}
 
     <section class="cadre recit">
       {projet.contexte && (
@@ -92,17 +92,17 @@ const descriptionPage = projet.resume.length < 120 ? `${projet.resume} Projet de
     {projet.slug === 'e-square' && <EsquareScene />}
     {projet.slug === 'achylles' && <CharteAchylles />}
 
-    <section class="cadre galerie" aria-label="Visuels du projet">
+    {galerie.length > 0 && <section class="cadre galerie" aria-label="Visuels du projet">
       {galerie.map((img) => (
         <figure class={`vis vis-${img.format ?? 'moitie'}`} data-apparait>
           {img.src.endsWith('.mp4') ? (
             <video class="vis-film" src={img.src} poster={img.poster} muted loop playsinline preload="none" aria-label={img.alt} />
           ) : (
-            <img src={img.src} alt={img.alt} loading="lazy" decoding="async" />
+            <img src={img.src} alt={img.alt} loading="lazy" decoding="async" data-adapte />
           )}
         </figure>
       ))}
-    </section>
+    </section>}
 
     {projet.planche && (
       <section class="cadre planche" aria-labelledby="planche-titre">

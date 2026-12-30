@@ -4,7 +4,7 @@ import Ellipse from '../components/Ellipse.astro';
 
 const parcours = [
   { annee: '2025', titre: 'E-square', detail: 'Graphiste freelance · site vitrine conçu et réalisé sous Framer' },
-  { annee: '2023-2024', titre: 'Belin Éducation (Humensis)', detail: 'Assistante directrice artistique en alternance · manuels scolaires print et digitaux, affiches, PLV, jaquettes, suivi des BAT' },
+  { annee: '2023-2024', titre: 'Belin Éducation (Humensis)', lien: '/projets/belin-education', detail: 'Assistante directrice artistique en alternance · manuels scolaires print et digitaux, affiches, PLV, jaquettes, suivi des BAT' },
   { annee: '2023-2024', titre: 'Master 2 Direction artistique numérique', detail: 'École Multimédia, Paris' },
   { annee: '2021-2023', titre: 'Bureau des goodies', detail: 'Graphiste en stage puis en alternance · catalogues de plus de 300 pages, chaîne graphique, chartes' },
   { annee: '2020-2022', titre: 'Bachelor Webdesign', detail: 'École Multimédia, Paris' },
@@ -49,7 +49,7 @@ const savoirFaire = [
           {parcours.map((e) => (
             <li data-apparait>
               <span class="annee">{e.annee}</span>
-              <span><strong>{e.titre}</strong><span class="detail">{e.detail}</span></span>
+              <span><strong>{e.lien ? <a href={e.lien}>{e.titre}</a> : e.titre}</strong><span class="detail">{e.detail}</span></span>
             </li>
           ))}
         </ol>

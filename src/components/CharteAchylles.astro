@@ -485,7 +485,8 @@ const ancre = (s: string) => 'charte-' + s.toLowerCase().normalize('NFD').replac
     .erreurs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .erreurs li:nth-child(3) { border-left: 0; }
     .erreurs li:nth-child(n + 3) { border-top: 1px solid var(--filet); }
-    .onglets button { padding: 0 10px; }
+    .onglets button { min-height: 44px; padding: 0 10px; }
+    .pion { min-height: 44px; }
     .cotes { display: none; }
     .trace { margin-bottom: 36px; }
     .vue-logo { padding-top: 96px; }
