@@ -131,7 +131,7 @@ les rayons de l'objet représenté ; ils ne font pas partie du système.
 - Filet fin : 1px `--filet`. Filet fort : 1px `--encre`, pour ouvrir une section
   (bandeau d'un projet, pied de page).
 - Pas d'ombre sur l'interface. Les ombres n'existent que dans les mockups pour poser un objet.
-- En-tête collant : fond `--fond` à 90 % avec flou de 10px.
+- En-tête collant : fond `--fond` à 95 % avec flou de 10px (le gris des liens reste lisible quand un visuel sombre passe dessous).
 
 ## Icônes
 
@@ -163,6 +163,7 @@ Retour, numéro et catégorie, titre avec un mot dans l'ellipse, résumé, bande
 Rôle / Livrables / Outils / Équipe (`.surtitre` + 0.8125rem), couverture, Le contexte et
 Réalisations sur deux colonnes, galerie en 6 colonnes (large, moitié, tiers), projet suivant.
 Pas de légende sous les visuels.
+Un projet sans visuel (`visuels: []`) passe du bandeau au récit : ni couverture, ni galerie.
 
 ### Ellipse (`Ellipse.astro`)
 
@@ -196,6 +197,7 @@ Le mouvement accompagne, il n'est jamais le sujet du site (profil print et digit
 - Rubrique « Réalisations » (jamais « Ma part » ni « Mes tâches »).
 - Métier : « graphiste print et digital » et « maquettiste ». Jamais « cofondatrice ».
 - Pas de tiret long (—). Guillemets français « » avec espaces.
+- Apostrophes courbes et espaces insécables : posées à la construction (`integrations/typographie.mjs`).
 - Pas de phrases qui décrivent la page (« Découvrez ici… »), pas de slogans creux.
 
 ## Interdits dans ce projet

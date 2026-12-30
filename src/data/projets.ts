@@ -504,7 +504,7 @@ export const projets: Projet[] = [
     equipe: 'Projet d’équipe (4 personnes)',
     cadre: 'Projet d’études',
     contexte:
-      "Projet d'études en équipe de quatre\u00a0: imaginer la sortie de l'album et donner envie de le découvrir, dans l'esprit rétro des années 1970. Ma part\u00a0: la présentation, l'affiche et les visuels.",
+      "Projet d'études en équipe de quatre\u00a0: imaginer la sortie de l'album et donner envie de le découvrir, dans l'esprit rétro des années 1970. J'ai réalisé la présentation, l'affiche et les visuels.",
     taches: [
       'Moodboard années 70',
       'Logo',
@@ -618,6 +618,34 @@ export const projets: Projet[] = [
     visuels: [
       v('decathlon', 'd-cover', 'Série de posts Décathlon dans le profil et le fil Instagram', 'large'),
     ],
+  },
+  {
+    // Page en texte seul, sans vignette sur l'accueil : on y arrive par le parcours de la page À propos
+    slug: 'belin-education',
+    retire: true,
+    titre: 'Belin Éducation',
+    categorie: 'Édition scolaire',
+    couleur: '#121212',
+    filtres: ['edition'],
+    etiquettes: ['Manuels scolaires', 'Mise en page', 'Gabarits', 'Suivi des BAT'],
+    resume:
+      'En alternance chez Belin Éducation (groupe Humensis), j’ai mis en page des manuels scolaires d’histoire-géographie et d’EMC, en version imprimée et numérique.',
+    role: 'Assistante directrice artistique, en alternance',
+    livrables: 'Manuels scolaires, affiches, PLV, jaquettes, stickers, pictogrammes',
+    outils: 'InDesign',
+    equipe: '4 graphistes et 2 chefs de production',
+    cadre: 'Entreprise · 2023-2024',
+    mot: 'Éducation',
+    contexte:
+      'Je travaillais avec la directrice artistique, en lien avec les équipes éditoriales et les auteurs. Plusieurs maquettes avançaient en parallèle, chacune avec ses délais et ses contraintes d’impression.',
+    taches: [
+      'Mise en page de manuels d’histoire-géographie et d’EMC sous InDesign',
+      'Chartes, grilles, gabarits et hiérarchie visuelle, avec la directrice artistique',
+      'Affiches marketing, PLV, jaquettes, stickers et pictogrammes',
+      'Intégration des corrections et suivi des BAT',
+      'Préparation des fichiers pour l’impression',
+    ],
+    visuels: [],
   },
 ];
 
