@@ -8,7 +8,7 @@
 > ci-dessous est celle de la maquette de Marie-Ange, et aucune direction tirée au sort
 > (better-design, `deal_direction`) ne doit la remplacer.
 
-Mis à jour : 2026-12-02
+Mis à jour : 2026-12-31
 
 ## Direction
 
@@ -185,9 +185,16 @@ Cibles tactiles : 44px minimum pour tout lien ou bouton isolé.
 | apparition | 0,9 s `power3.out`, décalage 20px, déclenchée à 92 % de l'écran | `[data-apparait]` |
 | cascade des vignettes | 0,8 s `power3.out`, décalage 28px, intervalle 0,08 s | `.carte` |
 | tracé de l'ellipse | 1,3 s `power2.inOut` à l'entrée (après 0,35 s), 0,9 s au survol | `.ellipse` |
+| changement de page | fondu 0,3 s ; éléments communs 0,6 s, cubic-bezier(0.2, 0.7, 0.2, 1) | `global.css`, `scripts/transitions.js` |
+| tri des projets | 0,6 s, même courbe | Filtres de l'accueil |
+| tracé du filet fort | 0,9 s, même courbe, après 0,15 s | `[data-filet]` : bandeau d'un projet, pied de page |
 | survols de vignette | 0,6 à 0,9 s, cubic-bezier(0.2, 0.7, 0.2, 1) ou (0.4, 0, 0.2, 1) | `CarteVisuel.astro` |
 
-GSAP + ScrollTrigger seulement. Avec « réduire les animations », rien ne bouge : les éléments
+GSAP + ScrollTrigger dans la page ; entre deux pages, les transitions de vue du navigateur
+(aucune bibliothèque en plus). Un navigateur qui ne les connaît pas ouvre la page normalement.
+D'une vignette au projet, le visuel devient la couverture et la pastille suit. D'un projet au
+suivant, le titre du bas monte à sa place. Rien d'autre ne voyage d'une page à l'autre.
+Avec « réduire les animations », rien ne bouge : les éléments
 sont visibles d'emblée, les vidéos restent sur leur image avec leurs commandes.
 Le mouvement accompagne, il n'est jamais le sujet du site (profil print et digital).
 

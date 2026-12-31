@@ -118,8 +118,36 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 }
 .lien-evitement:focus { top: 8px; }
 
+/* Filet fort qui ouvre une section ; il se trace de gauche à droite quand il entre dans l'écran */
+.filet-fort { position: relative; }
+.filet-fort::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: var(--encre); transform-origin: 0 50%; }
+
 /* Les animations ne démarrent que si JS est actif et le mouvement autorisé */
-html.js-anim [data-apparait] { opacity: 0; transform: translateY(20px); }
+html.js-anim [data-apparait]:not(.deja-la) { opacity: 0; transform: translateY(20px); }
+html.js-anim [data-filet]::before { transform: scaleX(0); transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s; }
+html.js-anim [data-filet].trace::before { transform: none; }
+
+/* Passage d'une page à l'autre : fondu court, et les éléments communs se déplacent (scripts/transitions.js) */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(*) { animation-duration: 0.6s; animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: 0.3s; animation-timing-function: ease; }
+  ::view-transition-group(entete) { z-index: 1; }
+
+  /* Le visuel garde son cadrage et ses angles pendant le trajet */
+  ::view-transition-image-pair(visuel) { overflow: clip; border-radius: var(--rayon); }
+  ::view-transition-old(visuel),
+  ::view-transition-new(visuel) { width: 100%; height: 100%; object-fit: cover; animation-duration: 0.45s; }
+
+  /* Le titre du projet suivant monte à sa place, sans être étiré */
+  ::view-transition-old(titre),
+  ::view-transition-new(titre) { width: auto; height: auto; max-width: none; animation-duration: 0.35s; }
+
+  /* Filtres de l'accueil : seules les vignettes bougent */
+  html.tri::view-transition-old(root),
+  html.tri::view-transition-new(root) { animation: none; }
+  html.tri::view-transition-old(root) { display: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }

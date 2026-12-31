@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Ellipse from '../components/Ellipse.astro';
+import transitions from '../scripts/transitions.js?raw';
 
 interface Props {
   titre?: string;
@@ -13,6 +14,8 @@ interface Props {
   indexer?: boolean;
   /** 'article' pour une page projet (aperçu des liens partagés) */
   type?: 'website' | 'article';
+  /** id du bloc à avoir reçu avant le premier affichage, pour qu'il réponde à la page précédente */
+  attend?: string;
 }
 
 const {
@@ -23,6 +26,7 @@ const {
   appel = true,
   indexer = true,
   type = 'website',
+  attend,
 } = Astro.props;
 
 const titreComplet = titre ? `${titre} · Marie-Ange Viard, graphiste` : 'Marie-Ange Viard · Graphiste print et digital, maquettiste à Paris';
@@ -77,6 +81,10 @@ const nav = [
         document.documentElement.classList.add('js-anim');
       }
     </script>
+    {/* Écrit dans la page : lu trop tard, dans la feuille de style, Chrome annule la transition */}
+    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    {attend && <link rel="expect" href={`#${attend}`} blocking="render" media="(prefers-reduced-motion: no-preference)" />}
+    <script is:inline set:html={transitions} />
   </head>
   <body>
     <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -101,7 +109,7 @@ const nav = [
 
     <footer class:list={['pied cadre', { 'sans-appel': !appel }]}>
       {appel && (
-        <p class="pied-titre titre-fin">
+        <p class="pied-titre titre-fin filet-fort" data-filet>
           Un poste, un projet ?<br />
           <a href="mailto:ma.projetgraphique@gmail.com" class="pied-mail"><Ellipse marge={0.18}><span class="it">Écrivez-moi</span></Ellipse></a>
         </p>
@@ -127,6 +135,7 @@ const nav = [
 
 <style>
   .entete {
+    view-transition-name: entete;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -144,7 +153,7 @@ const nav = [
   .lien-nav a:hover, .lien-nav a[aria-current='page'] { color: var(--encre); }
 
   .pied { margin-top: clamp(120px, 16vw, 220px); padding-bottom: 28px; }
-  .pied-titre { font-size: clamp(2.5rem, 7vw, 6rem); padding-top: 40px; border-top: 1px solid var(--encre); }
+  .pied-titre { font-size: clamp(2.5rem, 7vw, 6rem); padding-top: 40px; }
   .pied-mail { text-decoration: none; display: inline-block; margin-top: 0.12em; }
   .pied-mail:hover { color: var(--gris); }
   .pied-bas {
