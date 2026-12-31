@@ -23,7 +23,7 @@ const presents = filtres.filter((f) => projets.some((p) => p.filtres.includes(f.
   <section id="projets" class="cadre projets" aria-label="Projets">
     <div class="barre-filtres">
       <div class="filtres" role="group" aria-label="Filtrer les projets">
-        <button type="button" class="pastille pleine" data-filtre="tout" aria-pressed="true">Tout</button>
+        <button type="button" class="pastille" data-filtre="tout" aria-pressed="true">Tout</button>
         {presents.map((f) => (
           <button type="button" class="pastille" data-filtre={f.id} aria-pressed="false">{f.label}</button>
         ))}
