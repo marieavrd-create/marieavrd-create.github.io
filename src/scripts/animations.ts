@@ -7,7 +7,7 @@ const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!reduit) {
   gsap.registerPlugin(ScrollTrigger);
 
-  gsap.utils.toArray<HTMLElement>('[data-apparait]').forEach((el) => {
+  gsap.utils.toArray<HTMLElement>('[data-apparait]:not(.deja-la)').forEach((el) => {
     gsap.to(el, {
       opacity: 1,
       y: 0,
@@ -17,6 +17,11 @@ if (!reduit) {
       scrollTrigger: { trigger: el, start: 'top 92%', once: true },
     });
   });
+
+  // Le filet fort se trace (transition dans global.css)
+  gsap.utils.toArray<HTMLElement>('[data-filet]').forEach((el) =>
+    ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true, onEnter: () => el.classList.add('trace') }),
+  );
 
   // L'ellipse se dessine quand elle entre dans l'écran, et se redessine au survol.
   // Le SVG est recalé sur la taille réelle du mot pour que le trait reste fin.

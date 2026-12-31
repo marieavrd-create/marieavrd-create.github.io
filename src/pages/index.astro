@@ -6,7 +6,7 @@ import { selection as projets, filtres } from '../data/projets';
 
 const presents = filtres.filter((f) => projets.some((p) => p.filtres.includes(f.id)));
 ---
-<Base>
+<Base attend="projets">
   <section class="ouverture cadre" aria-labelledby="titre-accueil">
     <h1 id="titre-accueil" class="titre-fin titre">
       <span class="ligne" data-apparait><Ellipse marge={0.14}><span class="it">Graphiste</span></Ellipse></span>
@@ -23,7 +23,7 @@ const presents = filtres.filter((f) => projets.some((p) => p.filtres.includes(f.
   <section id="projets" class="cadre projets" aria-label="Projets">
     <div class="barre-filtres">
       <div class="filtres" role="group" aria-label="Filtrer les projets">
-        <button type="button" class="pastille pleine" data-filtre="tout" aria-pressed="true">Tout</button>
+        <button type="button" class="pastille" data-filtre="tout" aria-pressed="true">Tout</button>
         {presents.map((f) => (
           <button type="button" class="pastille" data-filtre={f.id} aria-pressed="false">{f.label}</button>
         ))}
@@ -108,17 +108,25 @@ const presents = filtres.filter((f) => projets.some((p) => p.filtres.includes(f.
   const boutons = document.querySelectorAll<HTMLButtonElement>('[data-filtre]');
   const cartes = document.querySelectorAll<HTMLElement>('.carte');
   const compte = document.querySelector('[data-compte]');
+  const calme = matchMedia('(prefers-reduced-motion: reduce)');
+  // Les vignettes gardées glissent vers leur nouvelle place ; les autres s'effacent
+  const glisser = (changer: () => void) => {
+    if (!document.startViewTransition || calme.matches) return changer();
+    cartes.forEach((c, i) => (c.style.viewTransitionName = `carte-${i}`));
+    document.documentElement.classList.add('tri');
+    document.startViewTransition(changer).finished.finally(() => {
+      cartes.forEach((c) => (c.style.viewTransitionName = ''));
+      document.documentElement.classList.remove('tri');
+    });
+  };
   boutons.forEach((b) =>
     b.addEventListener('click', () => {
       const f = b.dataset.filtre!;
+      if (b.getAttribute('aria-pressed') === 'true') return;
       boutons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      let n = 0;
-      cartes.forEach((c) => {
-        const ok = f === 'tout' || c.dataset.filtres!.split(' ').includes(f);
-        c.hidden = !ok;
-        if (ok) n++;
-      });
-      if (compte) compte.textContent = String(n);
+      const garde = (c: HTMLElement) => f === 'tout' || c.dataset.filtres!.split(' ').includes(f);
+      if (compte) compte.textContent = String([...cartes].filter(garde).length);
+      glisser(() => cartes.forEach((c) => (c.hidden = !garde(c))));
     }),
   );
 </script>

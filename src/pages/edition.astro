@@ -10,6 +10,7 @@ import { selectionEdition as projets } from '../data/projets';
   titre="Mise en page et présentations"
   description="Marie-Ange Viard, graphiste : une sélection de projets de mise en page, d’édition et de présentation."
   indexer={false}
+  attend="projets"
 >
   <section class="ouverture cadre" aria-labelledby="titre-edition">
     <h1 id="titre-edition" class="titre-fin titre">
@@ -23,7 +24,7 @@ import { selectionEdition as projets } from '../data/projets';
     </p>
   </section>
 
-  <section class="cadre projets" aria-label="Projets sélectionnés">
+  <section id="projets" class="cadre projets" aria-label="Projets sélectionnés">
     <ol class="grille-projets">
       {projets.map((p, i) => (
         <li class="carte" style={`--c: ${p.couleur}`}>

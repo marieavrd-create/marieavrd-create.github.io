@@ -38,8 +38,9 @@ const bandeau = [
 const titrePage = `${projet.titre}, ${projet.categorie.charAt(0).toLowerCase()}${projet.categorie.slice(1)}`;
 const descriptionPage = projet.resume.length < 120 ? `${projet.resume} Projet de Marie-Ange Viard, graphiste print et digital.` : projet.resume;
 ---
-<Base titre={titrePage} description={descriptionPage} image={couverture?.src} accent={projet.couleur} type="article">
+<Base titre={titrePage} description={descriptionPage} image={couverture?.src} accent={projet.couleur} type="article" attend="ouverture">
   <article style={`--c: ${projet.couleur}`}>
+    <div id="ouverture">
     <header class="cadre tete">
       <a class="retour" href="/#projets">← Tous les projets</a>
       <p class="numero" data-apparait><span class="point" /><span>{num}</span><span class="numero-cat">{projet.categorie}</span></p>
@@ -49,7 +50,7 @@ const descriptionPage = projet.resume.length < 120 ? `${projet.resume} Projet de
         </h1>
         <p class="resume" data-apparait data-delai="0.1">{projet.resume}</p>
       </div>
-      <dl class="bandeau" data-apparait data-delai="0.15">
+      <dl class="bandeau filet-fort" data-apparait data-filet data-delai="0.15">
         {bandeau.map(([k, v]) => (
           <div><dt class="surtitre">{k}</dt><dd>{v}</dd></div>
         ))}
@@ -69,6 +70,7 @@ const descriptionPage = projet.resume.length < 120 ? `${projet.resume} Projet de
     {ouverture.length > 0 && <figure class:list={['cadre couverture', ouverture.length > 1 && 'couverture-double']} data-apparait data-delai="0.2">
       {ouverture.map((img) => <img src={img.src} alt={img.alt} fetchpriority="high" data-adapte />)}
     </figure>}
+    </div>
 
     <section class="cadre recit">
       {projet.contexte && (
@@ -124,7 +126,7 @@ const descriptionPage = projet.resume.length < 120 ? `${projet.resume} Projet de
 
     <nav class="cadre suivant" aria-label="Projet suivant" style={`--c: ${suivant.couleur}`}>
       <span class="surtitre"><span class="point" /> Projet suivant</span>
-      <a href={`/projets/${suivant.slug}`} class="titre-fin">{suivant.titre} <span class="it">→</span></a>
+      <a href={`/projets/${suivant.slug}`} class="titre-fin">{suivant.titre} <span class="it fleche">→</span></a>
     </nav>
   </article>
 </Base>
@@ -146,7 +148,7 @@ const descriptionPage = projet.resume.length < 120 ? `${projet.resume} Projet de
 
   .bandeau {
     display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: var(--gouttiere);
-    margin: clamp(32px, 5vw, 56px) 0 0; padding: 14px 0; border-top: 1px solid var(--encre); border-bottom: 1px solid var(--filet);
+    margin: clamp(32px, 5vw, 56px) 0 0; padding: 14px 0; border-bottom: 1px solid var(--filet);
   }
   .bandeau { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
   .bandeau dt { margin-bottom: 6px; }
@@ -204,6 +206,8 @@ const descriptionPage = projet.resume.length < 120 ? `${projet.resume} Projet de
   .suivant .surtitre { display: flex; align-items: center; gap: 10px; }
   .suivant a { font-size: clamp(2.25rem, 6vw, 5.5rem); text-decoration: none; width: fit-content; }
   .suivant a:hover { color: var(--gris); }
+  .suivant .fleche { display: inline-block; transition: translate 0.25s; }
+  .suivant a:hover .fleche { translate: 0.12em 0; }
 
   @media (max-width: 760px) {
     .tete-grille, .recit { grid-template-columns: 1fr; }
